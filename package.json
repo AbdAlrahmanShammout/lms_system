@@ -1,0 +1,19 @@
+{
+  "name": "lms-system-monorepo",
+  "private": true,
+  "scripts": {
+    "backend:build": "npm --prefix backend run build",
+    "backend:format": "npm --prefix backend run format",
+    "backend:lint": "npm --prefix backend run lint",
+    "backend:start": "npm --prefix backend run start",
+    "backend:start:dev": "npm --prefix backend run start:dev",
+    "backend:test": "npm --prefix backend run test",
+    "backend:db:seed": "npm --prefix backend run db:seed",
+    "dashboard:build": "npm --prefix dashboard run build",
+    "dashboard:dev": "npm --prefix dashboard run dev"
+  },
+  "workspaces": [
+    "backend",
+    "dashboard"
+  ]
+}

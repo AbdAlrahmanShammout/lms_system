@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  super_admin
+  student
+}
+
+model Language {
+  id          Int      @id @default(autoincrement()) @map("language_id")
+  name        String?  @db.VarChar(255)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  exams       Exam[]
+
+  @@map("languages")
+}
+
+model Category {
+  id        Int      @id @default(autoincrement()) @map("category_id")
+  title     String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  exams     Exam[]
+
+  @@map("categories")
+}
+
+model ExamType {
+  id          Int      @id @default(autoincrement()) @map("exam_type_id")
+  name        String?  @db.VarChar(255)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  exams       Exam[]
+
+  @@map("exam_types")
+}
+
+model QuestionType {
+  id          Int        @id @default(autoincrement()) @map("question_type_id")
+  type        String?    @db.VarChar(100)
+  hint        String?
+  description String?
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  questions   Question[]
+
+  @@map("question_types")
+}
+
+model Exam {
+  id                Int                @id @default(autoincrement()) @map("exam_id")
+  code              String?            @db.VarChar(50)
+  ownerId           Int?               @map("owner_id")
+  title             String?            @db.VarChar(255)
+  subTitle          String?            @map("sub_title") @db.VarChar(255)
+  image             String?            @db.VarChar(255)
+  gradePercentage   Decimal?           @map("grade_percentage") @db.Decimal(5, 2)
+  languageId        Int?               @map("language_id")
+  status            String?            @db.VarChar(50)
+  numberOfQuestions Int?               @map("number_of_questions")
+  categoryId        Int?               @map("category_id")
+  examTypeId        Int?               @map("exam_type_id")
+  examTime          Int?               @map("exam_time")
+  showCorrection    Boolean?           @map("show_correction")
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+  owner             Admin?             @relation(fields: [ownerId], references: [id])
+  language          Language?          @relation(fields: [languageId], references: [id])
+  category          Category?          @relation(fields: [categoryId], references: [id])
+  examType          ExamType?          @relation(fields: [examTypeId], references: [id])
+  files             ExamFile[]
+  events            ExamEvent[]
+  instances         ExamInstance[]
+
+  @@map("exams")
+}
+
+model ExamFile {
+  id        Int      @id @default(autoincrement()) @map("file_id")
+  examId    Int?     @map("exam_id")
+  path      String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  exam      Exam?    @relation(fields: [examId], references: [id])
+
+  @@map("exam_files")
+}
+
+model ExamInstance {
+  id          Int         @id @default(autoincrement()) @map("exam_instance_id")
+  examId      Int?        @map("exam_id")
+  name        String?     @db.VarChar(255)
+  description String?
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+  exam        Exam?       @relation(fields: [examId], references: [id])
+  events      ExamEvent[]
+  startForms  StartForm[]
+  endForms    EndForm[]
+  questions   Question[]
+
+  @@map("exam_instances")
+}
+
+model ExamEvent {
+  id                  Int                @id @default(autoincrement()) @map("exam_event_id")
+  examId              Int?               @map("exam_id")
+  examInstanceId      Int?               @map("exam_instance_id")
+  startDate           DateTime?          @map("start_date")
+  endDate             DateTime?          @map("end_date")
+  createdAt           DateTime           @default(now()) @map("created_at")
+  updatedAt           DateTime           @updatedAt @map("updated_at")
+  exam                Exam?              @relation(fields: [examId], references: [id])
+  examInstance        ExamInstance?      @relation(fields: [examInstanceId], references: [id])
+  sessionExamEvents   SessionExamEvent[]
+  assignmentUsers     AssignmentUser[]
+
+  @@map("exam_events")
+}
+
+model StartForm {
+  id                Int           @id @default(autoincrement()) @map("start_form_id")
+  examInstanceId    Int?          @map("exam_instance_id")
+  title             String?       @db.VarChar(255)
+  subTitle          String?       @map("sub_title") @db.VarChar(255)
+  description       String?
+  showConfiguration Boolean?      @map("show_configuration")
+  showCondition     Boolean?      @map("show_condition")
+  image             String?       @db.VarChar(255)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  examInstance      ExamInstance? @relation(fields: [examInstanceId], references: [id])
+
+  @@map("start_forms")
+}
+
+model EndForm {
+  id                Int           @id @default(autoincrement()) @map("end_form_id")
+  examInstanceId    Int?          @map("exam_instance_id")
+  title             String?       @db.VarChar(255)
+  subTitle          String?       @map("sub_title") @db.VarChar(255)
+  description       String?
+  showConfiguration Boolean?      @map("show_configuration")
+  showCondition     Boolean?      @map("show_condition")
+  image             String?       @db.VarChar(255)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  examInstance      ExamInstance? @relation(fields: [examInstanceId], references: [id])
+
+  @@map("end_forms")
+}
+
+model Question {
+  id                 Int             @id @default(autoincrement()) @map("question_id")
+  examInstanceId     Int?            @map("exam_instance_id")
+  questionTypeId     Int?            @map("question_type_id")
+  questionText       String?         @map("question_text")
+  questionNumber     Int?            @map("question_number")
+  correctAnswerGrade Decimal?        @map("correct_answer_grade") @db.Decimal(5, 2)
+  wrongAnswerGrade   Decimal?        @map("wrong_answer_grade") @db.Decimal(5, 2)
+  hint               String?
+  showGrade          Boolean?        @map("show_grade")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+  examInstance       ExamInstance?   @relation(fields: [examInstanceId], references: [id])
+  questionType       QuestionType?   @relation(fields: [questionTypeId], references: [id])
+  files              QuestionFile[]
+  fields             QuestionField[]
+  answers            Answer[]
+
+  @@map("questions")
+}
+
+model QuestionFile {
+  id         Int       @id @default(autoincrement()) @map("file_id")
+  questionId Int?      @map("question_id")
+  path       String?   @db.VarChar(255)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  question   Question? @relation(fields: [questionId], references: [id])
+
+  @@map("question_files")
+}
+
+model QuestionField {
+  id         Int       @id @default(autoincrement()) @map("question_field_id")
+  questionId Int?      @map("question_id")
+  field      String?
+  isCorrect  Boolean?  @map("is_correct")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  question   Question? @relation(fields: [questionId], references: [id])
+  answers    Answer[]
+
+  @@map("question_fields")
+}
+
+model Session {
+  id                Int                @id @default(autoincrement()) @map("session_id")
+  courseId          Int?               @map("course_id")
+  title             String?            @db.VarChar(255)
+  date              DateTime?          @db.Date
+  startTime         DateTime?          @map("start_time") @db.Time
+  endTime           DateTime?          @map("end_time") @db.Time
+  actualTime        DateTime?          @map("actual_time") @db.Time
+  url               String?            @map("URL") @db.VarChar(255)
+  sessionNumber     Int?               @map("session_number")
+  sessionExamEvents SessionExamEvent[]
+
+  @@map("sessions")
+}
+
+model SessionExamEvent {
+  id          Int        @id @default(autoincrement()) @map("session_exam_event_id")
+  sessionId   Int?       @map("session_id")
+  examEventId Int?       @map("exam_event_id")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  session     Session?   @relation(fields: [sessionId], references: [id])
+  examEvent   ExamEvent? @relation(fields: [examEventId], references: [id])
+
+  @@map("session_exam_events")
+}
+
+model User {
+  id                   Int              @id @default(autoincrement()) @map("user_id")
+  url                  String?          @db.VarChar(255)
+  name                 String           @db.VarChar(255)
+  email                String           @unique @db.VarChar(255)
+  passwordHash         String           @map("password_hash") @db.VarChar(255)
+  role                 Role             @default(student)
+  lastLoginAt          DateTime?        @map("last_login_at")
+  createdAt            DateTime         @default(now()) @map("created_at")
+  updatedAt            DateTime         @updatedAt @map("updated_at")
+  assignmentUsers      AssignmentUser[]
+  adminProfile         Admin?
+
+  @@map("users")
+}
+
+model AssignmentUser {
+  id                  Int       @id @default(autoincrement()) @map("assignment_user_id")
+  examEventId         Int?      @map("exam_event_id")
+  traineeId           Int?      @map("trainee_id")
+  startTime           DateTime? @map("start_time")
+  endTime             DateTime? @map("end_time")
+  correctAnswersCount Int?      @map("correct_answers_count")
+  wrongAnswersCount   Int?      @map("wrong_answers_count")
+  grade               Decimal?  @db.Decimal(5, 2)
+  status              String?   @db.VarChar(50)
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+  examEvent           ExamEvent? @relation(fields: [examEventId], references: [id])
+  trainee             User?     @relation(fields: [traineeId], references: [id])
+  answers             Answer[]
+
+  @@map("assignment_users")
+}
+
+model Answer {
+  id               Int             @id @default(autoincrement()) @map("answer_id")
+  assignmentUserId Int?            @map("assignment_user_id")
+  questionId       Int?            @map("question_id")
+  questionFieldId  Int?            @map("question_field_id")
+  dueGrade         Decimal?        @map("due_grade") @db.Decimal(5, 2)
+  filePath         String?         @map("file_path") @db.VarChar(255)
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  assignmentUser   AssignmentUser? @relation(fields: [assignmentUserId], references: [id])
+  question         Question?       @relation(fields: [questionId], references: [id])
+  questionField    QuestionField?  @relation(fields: [questionFieldId], references: [id])
+
+  @@map("answers")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement()) @map("admin_id")
+  accountId Int      @unique @map("account_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  account   User     @relation(fields: [accountId], references: [id])
+  exams     Exam[]
+
+  @@map("admins")
+}
