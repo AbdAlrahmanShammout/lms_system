@@ -5,9 +5,6 @@ import { EndFormEntity } from '@/modules/end-form/entity/end-form.entity';
 
 export class EndFormResponse extends BaseModelResponseDto {
   @ApiProperty({ required: false })
-  examInstanceId: number | null;
-
-  @ApiProperty({ required: false })
   title: string | null;
 
   @ApiProperty({ required: false })
@@ -27,7 +24,6 @@ export class EndFormResponse extends BaseModelResponseDto {
 
   constructor(data: EndFormEntity) {
     super(data);
-    this.examInstanceId = data.examInstanceId;
     this.title = data.title;
     this.subTitle = data.subTitle;
     this.description = data.description;

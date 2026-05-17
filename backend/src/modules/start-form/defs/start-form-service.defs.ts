@@ -1,5 +1,4 @@
 export type CreateStartFormServiceInput = {
-  examInstanceId?: number;
   title?: string;
   subTitle?: string;
   description?: string;
@@ -10,7 +9,6 @@ export type CreateStartFormServiceInput = {
 
 export type UpdateStartFormServiceInput = {
   id: number;
-  examInstanceId?: number;
   title?: string;
   subTitle?: string;
   description?: string;

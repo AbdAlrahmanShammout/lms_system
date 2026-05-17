@@ -2,8 +2,6 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { EndFormZodType } from '@/modules/end-form/zod/end-form.zod';
 
 export class EndFormEntity extends BaseEntity {
-  examInstanceId: number | null;
-
   title: string | null;
 
   subTitle: string | null;

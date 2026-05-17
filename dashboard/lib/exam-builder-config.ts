@@ -3,9 +3,10 @@ import {
   FK_ADMIN,
   FK_CATEGORY,
   FK_EXAM,
-  FK_EXAM_INSTANCE,
   FK_EXAM_TYPE,
+  FK_END_FORM,
   FK_LANGUAGE,
+  FK_START_FORM,
 } from '@/lib/foreign-key-labels';
 
 export const examBuilderResources: AdminResourceConfig[] = [
@@ -67,6 +68,20 @@ export const examBuilderResources: AdminResourceConfig[] = [
         type: 'number',
         foreignKeyLookup: FK_EXAM,
       },
+      {
+        key: 'startFormId',
+        label: 'Start form',
+        placeholder: '1',
+        type: 'number',
+        foreignKeyLookup: FK_START_FORM,
+      },
+      {
+        key: 'endFormId',
+        label: 'End form',
+        placeholder: '1',
+        type: 'number',
+        foreignKeyLookup: FK_END_FORM,
+      },
       { key: 'name', label: 'Name', placeholder: 'Version A', type: 'text' },
       { key: 'description', label: 'Description', placeholder: 'Summer version', type: 'text' },
     ],
@@ -77,13 +92,6 @@ export const examBuilderResources: AdminResourceConfig[] = [
     description: 'Manage instructions and conditions shown before the exam starts.',
     endpoint: '/start-forms',
     fields: [
-      {
-        key: 'examInstanceId',
-        label: 'Exam instance',
-        placeholder: '1',
-        type: 'number',
-        foreignKeyLookup: FK_EXAM_INSTANCE,
-      },
       { key: 'title', label: 'Title', placeholder: 'Before you start', type: 'text' },
       { key: 'subTitle', label: 'Subtitle', placeholder: 'Read carefully', type: 'text' },
       { key: 'description', label: 'Description', placeholder: 'Exam instructions', type: 'text' },
@@ -98,13 +106,6 @@ export const examBuilderResources: AdminResourceConfig[] = [
     description: 'Manage success messages and next steps shown after submission.',
     endpoint: '/end-forms',
     fields: [
-      {
-        key: 'examInstanceId',
-        label: 'Exam instance',
-        placeholder: '1',
-        type: 'number',
-        foreignKeyLookup: FK_EXAM_INSTANCE,
-      },
       { key: 'title', label: 'Title', placeholder: 'Completed', type: 'text' },
       { key: 'subTitle', label: 'Subtitle', placeholder: 'Thank you', type: 'text' },
       { key: 'description', label: 'Description', placeholder: 'Next steps', type: 'text' },

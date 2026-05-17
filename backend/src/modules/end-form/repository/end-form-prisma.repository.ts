@@ -16,7 +16,6 @@ export class EndFormPrismaRepository implements EndFormRepository {
   async create(input: CreateEndFormRepoInput): Promise<EndFormEntity> {
     const result = await this.prismaService.endForm.create({
       data: {
-        examInstanceId: input.examInstanceId,
         title: input.title,
         subTitle: input.subTitle,
         description: input.description,
@@ -46,7 +45,6 @@ export class EndFormPrismaRepository implements EndFormRepository {
     const result = await this.prismaService.endForm.update({
       where: { id: input.id },
       data: {
-        examInstanceId: input.examInstanceId,
         title: input.title,
         subTitle: input.subTitle,
         description: input.description,

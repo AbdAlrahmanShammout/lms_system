@@ -2,10 +2,15 @@ import { LoginInput, LoginResponse } from '@/lib/auth-types';
 
 const DEFAULT_API_URL = 'http://localhost:3000';
 const NOT_FOUND_HTTP_STATUS = 404;
+const UNAUTHORIZED_HTTP_STATUS = 401;
+const LOGIN_PATH = '/auth/login';
+
+type UnauthorizedHandler = () => void;
 
 export class ApiClient {
   private readonly baseUrl: string;
   private accessToken: string | null = null;
+  private unauthorizedHandler: UnauthorizedHandler | null = null;
 
   constructor(baseUrl: string = process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_URL) {
     this.baseUrl = baseUrl.replace(/\/$/, '');
@@ -13,6 +18,10 @@ export class ApiClient {
 
   setAccessToken(accessToken: string | null): void {
     this.accessToken = accessToken;
+  }
+
+  setUnauthorizedHandler(handler: UnauthorizedHandler | null): void {
+    this.unauthorizedHandler = handler;
   }
 
   async login(input: LoginInput): Promise<LoginResponse> {
@@ -126,6 +135,9 @@ export class ApiClient {
     const data = (await response.json().catch(() => null)) as TResponse | { message?: string } | null;
 
     if (!response.ok) {
+      if (response.status === UNAUTHORIZED_HTTP_STATUS && resourcePath !== LOGIN_PATH) {
+        this.unauthorizedHandler?.();
+      }
       throw new Error(this.resolveErrorMessage(response, resourcePath, data));
     }
 

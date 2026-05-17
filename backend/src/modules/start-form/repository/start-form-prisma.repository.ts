@@ -16,7 +16,6 @@ export class StartFormPrismaRepository implements StartFormRepository {
   async create(input: CreateStartFormRepoInput): Promise<StartFormEntity> {
     const result = await this.prismaService.startForm.create({
       data: {
-        examInstanceId: input.examInstanceId,
         title: input.title,
         subTitle: input.subTitle,
         description: input.description,
@@ -46,7 +45,6 @@ export class StartFormPrismaRepository implements StartFormRepository {
     const result = await this.prismaService.startForm.update({
       where: { id: input.id },
       data: {
-        examInstanceId: input.examInstanceId,
         title: input.title,
         subTitle: input.subTitle,
         description: input.description,

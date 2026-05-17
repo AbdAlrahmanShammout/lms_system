@@ -40,6 +40,16 @@ export const FK_EXAM_INSTANCE: ForeignKeySpec = {
   getLabel: (row) => String(row.name ?? `Instance #${row.id}`),
 };
 
+export const FK_START_FORM: ForeignKeySpec = {
+  endpoint: '/start-forms',
+  getLabel: (row) => String(row.title ?? row.subTitle ?? `Start form #${row.id}`),
+};
+
+export const FK_END_FORM: ForeignKeySpec = {
+  endpoint: '/end-forms',
+  getLabel: (row) => String(row.title ?? row.subTitle ?? `End form #${row.id}`),
+};
+
 export const FK_QUESTION: ForeignKeySpec = {
   endpoint: '/questions',
   getLabel: (row) => truncateQuestionText(row, 56),

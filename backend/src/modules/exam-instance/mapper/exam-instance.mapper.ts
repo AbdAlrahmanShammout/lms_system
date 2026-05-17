@@ -7,6 +7,8 @@ export class ExamInstanceMapper {
     return new ExamInstanceEntity({
       id: schema.id,
       examId: schema.examId,
+      startFormId: schema.startFormId,
+      endFormId: schema.endFormId,
       name: schema.name,
       description: schema.description,
       createdAt: schema.createdAt,

@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname, useRouter } from 'next/navigation';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
 import { clearStoredSession, getStoredSession, saveStoredSession } from '@/lib/auth-storage';
@@ -15,8 +16,11 @@ type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+const LOGIN_ROUTE = '/login';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -30,6 +34,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setIsLoading(false);
   }, []);
+
+  useEffect(() => {
+    apiClient.setUnauthorizedHandler(() => {
+      apiClient.setAccessToken(null);
+      clearStoredSession();
+      setSession(null);
+      if (pathname !== LOGIN_ROUTE) {
+        router.replace(LOGIN_ROUTE);
+      }
+    });
+    return () => apiClient.setUnauthorizedHandler(null);
+  }, [pathname, router]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

@@ -98,14 +98,16 @@ model ExamFile {
 model ExamInstance {
   id          Int         @id @default(autoincrement()) @map("exam_instance_id")
   examId      Int?        @map("exam_id")
+  startFormId Int?        @map("start_form_id")
+  endFormId   Int?        @map("end_form_id")
   name        String?     @db.VarChar(255)
   description String?
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
   exam        Exam?       @relation(fields: [examId], references: [id])
+  startForm   StartForm?  @relation(fields: [startFormId], references: [id])
+  endForm     EndForm?    @relation(fields: [endFormId], references: [id])
   events      ExamEvent[]
-  startForms  StartForm[]
-  endForms    EndForm[]
   questions   Question[]
 
   @@map("exam_instances")
@@ -128,33 +130,31 @@ model ExamEvent {
 }
 
 model StartForm {
-  id                Int           @id @default(autoincrement()) @map("start_form_id")
-  examInstanceId    Int?          @map("exam_instance_id")
-  title             String?       @db.VarChar(255)
-  subTitle          String?       @map("sub_title") @db.VarChar(255)
+  id                Int            @id @default(autoincrement()) @map("start_form_id")
+  title             String?        @db.VarChar(255)
+  subTitle          String?        @map("sub_title") @db.VarChar(255)
   description       String?
-  showConfiguration Boolean?      @map("show_configuration")
-  showCondition     Boolean?      @map("show_condition")
-  image             String?       @db.VarChar(255)
-  createdAt         DateTime      @default(now()) @map("created_at")
-  updatedAt         DateTime      @updatedAt @map("updated_at")
-  examInstance      ExamInstance? @relation(fields: [examInstanceId], references: [id])
+  showConfiguration Boolean?       @map("show_configuration")
+  showCondition     Boolean?       @map("show_condition")
+  image             String?        @db.VarChar(255)
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+  examInstances     ExamInstance[]
 
   @@map("start_forms")
 }
 
 model EndForm {
-  id                Int           @id @default(autoincrement()) @map("end_form_id")
-  examInstanceId    Int?          @map("exam_instance_id")
-  title             String?       @db.VarChar(255)
-  subTitle          String?       @map("sub_title") @db.VarChar(255)
+  id                Int            @id @default(autoincrement()) @map("end_form_id")
+  title             String?        @db.VarChar(255)
+  subTitle          String?        @map("sub_title") @db.VarChar(255)
   description       String?
-  showConfiguration Boolean?      @map("show_configuration")
-  showCondition     Boolean?      @map("show_condition")
-  image             String?       @db.VarChar(255)
-  createdAt         DateTime      @default(now()) @map("created_at")
-  updatedAt         DateTime      @updatedAt @map("updated_at")
-  examInstance      ExamInstance? @relation(fields: [examInstanceId], references: [id])
+  showConfiguration Boolean?       @map("show_configuration")
+  showCondition     Boolean?       @map("show_condition")
+  image             String?        @db.VarChar(255)
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+  examInstances     ExamInstance[]
 
   @@map("end_forms")
 }

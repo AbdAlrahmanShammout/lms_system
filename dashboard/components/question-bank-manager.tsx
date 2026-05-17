@@ -473,6 +473,8 @@ export function QuestionBankManager() {
         throw new Error('Selected exam instance was not found.');
       }
       const examId = parseIdOnRecord(examInstance, 'examId');
+      const startFormId = parseIdOnRecord(examInstance, 'startFormId');
+      const endFormId = parseIdOnRecord(examInstance, 'endFormId');
       const selectedQuestions = sortedQuestions.filter((question) => (
         parseExamInstanceIdOnRecord(question) === selectedExamInstanceIdNum
       ));
@@ -480,8 +482,8 @@ export function QuestionBankManager() {
       setExamPreviewData({
         examInstance,
         exam: examId === null ? null : exams.find((exam) => exam.id === examId) ?? null,
-        startForms: startForms.filter((form) => parseIdOnRecord(form, 'examInstanceId') === selectedExamInstanceIdNum),
-        endForms: endForms.filter((form) => parseIdOnRecord(form, 'examInstanceId') === selectedExamInstanceIdNum),
+        startForms: startFormId === null ? [] : startForms.filter((form) => form.id === startFormId),
+        endForms: endFormId === null ? [] : endForms.filter((form) => form.id === endFormId),
         questions: selectedQuestions,
         fieldsByQuestionId,
         examFiles: examId === null ? [] : examFiles.filter((file) => parseIdOnRecord(file, 'examId') === examId),

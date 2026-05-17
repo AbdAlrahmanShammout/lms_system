@@ -6,7 +6,6 @@ export class EndFormMapper {
   static toEntity(schema: EndForm): EndFormEntity {
     return new EndFormEntity({
       id: schema.id,
-      examInstanceId: schema.examInstanceId,
       title: schema.title,
       subTitle: schema.subTitle,
       description: schema.description,

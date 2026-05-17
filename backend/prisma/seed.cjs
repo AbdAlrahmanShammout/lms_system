@@ -193,13 +193,12 @@ async function seedDemoExamGraph(adminDbId, languageId, categoryId, examTypeId, 
     });
   }
 
-  const sf = await prisma.startForm.findFirst({
-    where: { examInstanceId: instance.id },
+  let startForm = await prisma.startForm.findFirst({
+    where: { title: 'Before you begin', subTitle: 'Read the instructions' },
   });
-  if (!sf) {
-    await prisma.startForm.create({
+  if (!startForm) {
+    startForm = await prisma.startForm.create({
       data: {
-        examInstanceId: instance.id,
         title: 'Before you begin',
         subTitle: 'Read the instructions',
         description: 'You have 60 minutes. MCQs are auto-graded; uploads are reviewed later.',
@@ -209,18 +208,27 @@ async function seedDemoExamGraph(adminDbId, languageId, categoryId, examTypeId, 
     });
   }
 
-  const ef = await prisma.endForm.findFirst({
-    where: { examInstanceId: instance.id },
+  let endForm = await prisma.endForm.findFirst({
+    where: { title: 'Thank you', subTitle: 'Submission received' },
   });
-  if (!ef) {
-    await prisma.endForm.create({
+  if (!endForm) {
+    endForm = await prisma.endForm.create({
       data: {
-        examInstanceId: instance.id,
         title: 'Thank you',
         subTitle: 'Submission received',
         description: 'You can review corrections when enabled for this exam.',
         showConfiguration: false,
         showCondition: false,
+      },
+    });
+  }
+
+  if (instance.startFormId !== startForm.id || instance.endFormId !== endForm.id) {
+    instance = await prisma.examInstance.update({
+      where: { id: instance.id },
+      data: {
+        startFormId: startForm.id,
+        endFormId: endForm.id,
       },
     });
   }

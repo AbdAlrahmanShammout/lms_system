@@ -7,6 +7,16 @@ export class UpdateExamInstanceDto {
   @IsInt()
   examId?: number;
 
+  @ApiProperty({ required: false, example: 1 })
+  @IsOptional()
+  @IsInt()
+  startFormId?: number;
+
+  @ApiProperty({ required: false, example: 1 })
+  @IsOptional()
+  @IsInt()
+  endFormId?: number;
+
   @ApiProperty({ required: false, example: 'Version A' })
   @IsOptional()
   @IsString()

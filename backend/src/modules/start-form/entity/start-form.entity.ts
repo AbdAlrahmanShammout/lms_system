@@ -2,8 +2,6 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { StartFormZodType } from '@/modules/start-form/zod/start-form.zod';
 
 export class StartFormEntity extends BaseEntity {
-  examInstanceId: number | null;
-
   title: string | null;
 
   subTitle: string | null;

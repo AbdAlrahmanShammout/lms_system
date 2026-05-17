@@ -17,6 +17,8 @@ export class ExamInstancePrismaRepository implements ExamInstanceRepository {
     const result = await this.prismaService.examInstance.create({
       data: {
         examId: input.examId,
+        startFormId: input.startFormId,
+        endFormId: input.endFormId,
         name: input.name,
         description: input.description,
       },
@@ -43,6 +45,8 @@ export class ExamInstancePrismaRepository implements ExamInstanceRepository {
       where: { id: input.id },
       data: {
         examId: input.examId,
+        startFormId: input.startFormId,
+        endFormId: input.endFormId,
         name: input.name,
         description: input.description,
       },

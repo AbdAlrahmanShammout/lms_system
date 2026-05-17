@@ -1,12 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdateStartFormDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
-  @IsInt()
-  examInstanceId?: number;
-
   @ApiProperty({ required: false, example: 'Before you start' })
   @IsOptional()
   @IsString()

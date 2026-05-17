@@ -6,7 +6,6 @@ export class StartFormMapper {
   static toEntity(schema: StartForm): StartFormEntity {
     return new StartFormEntity({
       id: schema.id,
-      examInstanceId: schema.examInstanceId,
       title: schema.title,
       subTitle: schema.subTitle,
       description: schema.description,

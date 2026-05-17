@@ -151,6 +151,8 @@ export function ExamPaperPreview() {
         throw new Error('Selected exam instance was not found.');
       }
       const examId = parseRecordId(examInstance, 'examId');
+      const startFormId = parseRecordId(examInstance, 'startFormId');
+      const endFormId = parseRecordId(examInstance, 'endFormId');
       const previewQuestions = questions
         .filter((question) => parseRecordId(question, 'examInstanceId') === examInstanceId)
         .sort(sortQuestions);
@@ -158,8 +160,8 @@ export function ExamPaperPreview() {
       setPreviewData({
         examInstance,
         exam: examId === null ? null : examsById[examId] ?? null,
-        startForms: startForms.filter((form) => parseRecordId(form, 'examInstanceId') === examInstanceId),
-        endForms: endForms.filter((form) => parseRecordId(form, 'examInstanceId') === examInstanceId),
+        startForms: startFormId === null ? [] : startForms.filter((form) => form.id === startFormId),
+        endForms: endFormId === null ? [] : endForms.filter((form) => form.id === endFormId),
         questions: previewQuestions,
         fieldsByQuestionId: groupRecordsById(questionFields, 'questionId'),
         questionTypesById: questionTypes.reduce<Record<number, AdminRecord>>(
