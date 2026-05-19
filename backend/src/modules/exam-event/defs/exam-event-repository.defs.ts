@@ -1,8 +1,8 @@
 export type CreateExamEventRepoInput = {
-  examId?: number;
-  examInstanceId?: number;
-  startDate?: Date | string;
-  endDate?: Date | string;
+  examId: number;
+  examInstanceId: number;
+  startDate: Date | string;
+  endDate: Date | string;
 };
 
 export type UpdateExamEventRepoInput = {

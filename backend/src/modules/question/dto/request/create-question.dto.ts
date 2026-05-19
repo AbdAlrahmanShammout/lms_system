@@ -1,36 +1,36 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 
 export class CreateQuestionDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  examInstanceId?: number;
+  examInstanceId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  questionTypeId?: number;
+  questionTypeId: number;
 
-  @ApiProperty({ required: false, example: 'What is TypeScript?' })
-  @IsOptional()
+  @ApiProperty({ example: 'What is TypeScript?' })
+  @IsNotEmpty()
   @IsString()
-  questionText?: string;
+  questionText: string;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  questionNumber?: number;
+  questionNumber: number;
 
-  @ApiProperty({ required: false, example: 5 })
-  @IsOptional()
+  @ApiProperty({ example: 5 })
+  @IsNotEmpty()
   @IsNumber()
-  correctAnswerGrade?: number;
+  correctAnswerGrade: number;
 
-  @ApiProperty({ required: false, example: 0 })
-  @IsOptional()
+  @ApiProperty({ example: 0 })
+  @IsNotEmpty()
   @IsNumber()
-  wrongAnswerGrade?: number;
+  wrongAnswerGrade: number;
 
   @ApiProperty({ required: false, example: 'Think about typing' })
   @IsOptional()

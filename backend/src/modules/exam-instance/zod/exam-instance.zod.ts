@@ -1,13 +1,19 @@
 import { z } from 'zod';
 
-import { BaseZodSchema, ZodNumberNullable, ZodStringNullable } from '@/common/base/base.zod';
+import {
+  BaseZodSchema,
+  ZodNumber,
+  ZodNumberNullable,
+  ZodString,
+  ZodStringNullable,
+} from '@/common/base/base.zod';
 
 export type ExamInstanceZodType = z.infer<typeof ExamInstanceZodSchema>;
 
 export const ExamInstanceZodSchema = BaseZodSchema.extend({
-  examId: ZodNumberNullable,
+  examId: ZodNumber,
   startFormId: ZodNumberNullable,
   endFormId: ZodNumberNullable,
-  name: ZodStringNullable,
+  name: ZodString,
   description: ZodStringNullable,
 });

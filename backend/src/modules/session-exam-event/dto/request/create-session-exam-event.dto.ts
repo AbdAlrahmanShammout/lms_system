@@ -1,14 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsOptional } from 'class-validator';
+import { IsInt, IsNotEmpty } from 'class-validator';
 
 export class CreateSessionExamEventDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  sessionId?: number;
+  sessionId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  examEventId?: number;
+  examEventId: number;
 }

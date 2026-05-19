@@ -1,12 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateStartFormDto {
-  @ApiProperty({ required: false, example: 'Before you start' })
-  @IsOptional()
+  @ApiProperty({ example: 'Before you start' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  title?: string;
+  title: string;
 
   @ApiProperty({ required: false, example: 'Read carefully' })
   @IsOptional()

@@ -2,15 +2,15 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { EndFormZodType } from '@/modules/end-form/zod/end-form.zod';
 
 export class EndFormEntity extends BaseEntity {
-  title: string | null;
+  title: string;
 
   subTitle: string | null;
 
   description: string | null;
 
-  showConfiguration: boolean | null;
+  showConfiguration: boolean;
 
-  showCondition: boolean | null;
+  showCondition: boolean;
 
   image: string | null;
 

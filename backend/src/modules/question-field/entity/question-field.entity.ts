@@ -2,11 +2,11 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { QuestionFieldZodType } from '@/modules/question-field/zod/question-field.zod';
 
 export class QuestionFieldEntity extends BaseEntity {
-  questionId: number | null;
+  questionId: number;
 
-  field: string | null;
+  field: string;
 
-  isCorrect: boolean | null;
+  isCorrect: boolean;
 
   constructor(data: QuestionFieldZodType) {
     super();

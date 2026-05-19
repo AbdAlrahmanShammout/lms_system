@@ -1,6 +1,6 @@
 export type CreateSessionExamEventServiceInput = {
-  sessionId?: number;
-  examEventId?: number;
+  sessionId: number;
+  examEventId: number;
 };
 
 export type UpdateSessionExamEventServiceInput = {

@@ -2,15 +2,15 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { StartFormZodType } from '@/modules/start-form/zod/start-form.zod';
 
 export class StartFormEntity extends BaseEntity {
-  title: string | null;
+  title: string;
 
   subTitle: string | null;
 
   description: string | null;
 
-  showConfiguration: boolean | null;
+  showConfiguration: boolean;
 
-  showCondition: boolean | null;
+  showCondition: boolean;
 
   image: string | null;
 

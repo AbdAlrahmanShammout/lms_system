@@ -128,7 +128,6 @@ async function getOrCreateQuestionTypes() {
     mcq = await prisma.questionType.create({
       data: {
         type: 'MCQ',
-        hint: 'Single correct answer from listed options',
         description: 'Multiple choice',
       },
     });
@@ -138,7 +137,6 @@ async function getOrCreateQuestionTypes() {
     trueFalse = await prisma.questionType.create({
       data: {
         type: 'True/False',
-        hint: 'Learner selects true or false',
         description: 'Auto graded true or false question',
       },
     });
@@ -148,7 +146,6 @@ async function getOrCreateQuestionTypes() {
     upload = await prisma.questionType.create({
       data: {
         type: 'File upload',
-        hint: 'Learner submits a file',
         description: 'Manually graded or attachment',
       },
     });
@@ -170,7 +167,7 @@ async function seedDemoExamGraph(adminDbId, languageId, categoryId, examTypeId, 
         image: 'https://picsum.photos/seed/lmsexam/640/320',
         gradePercentage: '60',
         languageId,
-        status: 'published',
+        status: 'Active',
         numberOfQuestions: 3,
         categoryId,
         examTypeId,

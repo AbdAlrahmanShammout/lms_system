@@ -41,13 +41,12 @@ export class ExamEventPrismaRepository implements ExamEventRepository {
   async findOpenExamEventsWithExam(now: Date): Promise<StudentOpenExamEventRow[]> {
     const results = await this.prismaService.examEvent.findMany({
       where: {
-        examInstanceId: { not: null },
         AND: [
           {
-            OR: [{ startDate: null }, { startDate: { lte: now } }],
+            startDate: { lte: now },
           },
           {
-            OR: [{ endDate: null }, { endDate: { gte: now } }],
+            endDate: { gte: now },
           },
         ],
       },
@@ -62,8 +61,8 @@ export class ExamEventPrismaRepository implements ExamEventRepository {
       examInstanceId: row.examInstanceId,
       startDate: row.startDate,
       endDate: row.endDate,
-      examTitle: row.exam?.title ?? null,
-      examCode: row.exam?.code ?? null,
+      examTitle: row.exam.title,
+      examCode: row.exam.code,
     }));
   }
 

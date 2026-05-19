@@ -1,5 +1,5 @@
 export type CreateEndFormServiceInput = {
-  title?: string;
+  title: string;
   subTitle?: string;
   description?: string;
   showConfiguration?: boolean;

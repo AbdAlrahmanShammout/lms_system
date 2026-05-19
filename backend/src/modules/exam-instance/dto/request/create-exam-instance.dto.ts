@@ -1,11 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsInt, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateExamInstanceDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
   @IsInt()
-  examId?: number;
+  @IsNotEmpty()
+  examId: number;
 
   @ApiProperty({ required: false, example: 1 })
   @IsOptional()
@@ -17,11 +17,11 @@ export class CreateExamInstanceDto {
   @IsInt()
   endFormId?: number;
 
-  @ApiProperty({ required: false, example: 'Version A' })
-  @IsOptional()
+  @ApiProperty({ example: 'Version A' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  name?: string;
+  name: string;
 
   @ApiProperty({ required: false, example: 'Summer version' })
   @IsOptional()

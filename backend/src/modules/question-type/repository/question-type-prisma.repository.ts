@@ -17,7 +17,6 @@ export class QuestionTypePrismaRepository implements QuestionTypeRepository {
     const result = await this.prismaService.questionType.create({
       data: {
         type: input.type,
-        hint: input.hint,
         description: input.description,
       },
     });
@@ -43,7 +42,6 @@ export class QuestionTypePrismaRepository implements QuestionTypeRepository {
       where: { id: input.id },
       data: {
         type: input.type,
-        hint: input.hint,
         description: input.description,
       },
     });
