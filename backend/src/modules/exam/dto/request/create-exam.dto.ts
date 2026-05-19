@@ -1,23 +1,33 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
+import { ExamStatus } from '@prisma/client';
+import {
+  IsBoolean,
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateExamDto {
-  @ApiProperty({ required: false, example: 'EXAM-001' })
-  @IsOptional()
+  @ApiProperty({ example: 'EXAM-001' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(50)
-  code?: string;
+  code: string;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  ownerId?: number;
+  ownerId: number;
 
-  @ApiProperty({ required: false, example: 'JavaScript Basics' })
-  @IsOptional()
+  @ApiProperty({ example: 'JavaScript Basics' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  title?: string;
+  title: string;
 
   @ApiProperty({ required: false, example: 'Beginner Level' })
   @IsOptional()
@@ -31,41 +41,39 @@ export class CreateExamDto {
   @MaxLength(255)
   image?: string;
 
-  @ApiProperty({ required: false, example: 60 })
-  @IsOptional()
+  @ApiProperty({ example: 60 })
+  @IsNotEmpty()
   @IsNumber()
-  gradePercentage?: number;
+  gradePercentage: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  languageId?: number;
+  languageId: number;
 
-  @ApiProperty({ required: false, example: 'draft' })
-  @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  status?: string;
+  @ApiProperty({ enum: ExamStatus, example: ExamStatus.Active })
+  @IsEnum(ExamStatus)
+  status: ExamStatus;
 
-  @ApiProperty({ required: false, example: 20 })
-  @IsOptional()
+  @ApiProperty({ example: 20 })
+  @IsNotEmpty()
   @IsInt()
-  numberOfQuestions?: number;
+  numberOfQuestions: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  categoryId?: number;
+  categoryId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  examTypeId?: number;
+  examTypeId: number;
 
-  @ApiProperty({ required: false, example: 60 })
-  @IsOptional()
+  @ApiProperty({ example: 60 })
+  @IsNotEmpty()
   @IsInt()
-  examTime?: number;
+  examTime: number;
 
   @ApiProperty({ required: false, example: true })
   @IsOptional()

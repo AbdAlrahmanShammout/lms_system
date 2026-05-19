@@ -4,17 +4,17 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { ExamEventEntity } from '@/modules/exam-event/entity/exam-event.entity';
 
 export class ExamEventResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  examId: number | null;
+  @ApiProperty()
+  examId: number;
 
-  @ApiProperty({ required: false })
-  examInstanceId: number | null;
+  @ApiProperty()
+  examInstanceId: number;
 
-  @ApiProperty({ required: false })
-  startDate: Date | null;
+  @ApiProperty()
+  startDate: Date;
 
-  @ApiProperty({ required: false })
-  endDate: Date | null;
+  @ApiProperty()
+  endDate: Date;
 
   constructor(data: ExamEventEntity) {
     super(data);

@@ -3,13 +3,13 @@
 export type StudentOpenExamEventRow = {
   id: number;
 
-  examId: number | null;
+  examId: number;
 
-  examInstanceId: number | null;
+  examInstanceId: number;
 
-  startDate: Date | null;
+  startDate: Date;
 
-  endDate: Date | null;
+  endDate: Date;
 
   examTitle: string | null;
 

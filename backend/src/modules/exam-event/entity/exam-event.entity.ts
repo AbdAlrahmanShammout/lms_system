@@ -2,13 +2,13 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { ExamEventZodType } from '@/modules/exam-event/zod/exam-event.zod';
 
 export class ExamEventEntity extends BaseEntity {
-  examId: number | null;
+  examId: number;
 
-  examInstanceId: number | null;
+  examInstanceId: number;
 
-  startDate: Date | null;
+  startDate: Date;
 
-  endDate: Date | null;
+  endDate: Date;
 
   constructor(data: ExamEventZodType) {
     super();

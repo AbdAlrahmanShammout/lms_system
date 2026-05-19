@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
+import { ExamStatus } from '@prisma/client';
+import { IsBoolean, IsEnum, IsInt, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdateExamDto {
   @ApiProperty({ required: false, example: 'EXAM-001' })
@@ -41,11 +42,10 @@ export class UpdateExamDto {
   @IsInt()
   languageId?: number;
 
-  @ApiProperty({ required: false, example: 'draft' })
+  @ApiProperty({ required: false, enum: ExamStatus, example: ExamStatus.Active })
   @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  status?: string;
+  @IsEnum(ExamStatus)
+  status?: ExamStatus;
 
   @ApiProperty({ required: false, example: 20 })
   @IsOptional()

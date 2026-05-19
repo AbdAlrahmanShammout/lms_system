@@ -11,7 +11,7 @@ export class ExamMapper {
       title: schema.title,
       subTitle: schema.subTitle,
       image: schema.image,
-      gradePercentage: schema.gradePercentage ? Number(schema.gradePercentage) : null,
+      gradePercentage: Number(schema.gradePercentage),
       languageId: schema.languageId,
       status: schema.status,
       numberOfQuestions: schema.numberOfQuestions,

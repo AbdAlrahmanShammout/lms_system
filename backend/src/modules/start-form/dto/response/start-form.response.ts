@@ -5,7 +5,7 @@ import { StartFormEntity } from '@/modules/start-form/entity/start-form.entity';
 
 export class StartFormResponse extends BaseModelResponseDto {
   @ApiProperty({ required: false })
-  title: string | null;
+  title: string;
 
   @ApiProperty({ required: false })
   subTitle: string | null;
@@ -14,10 +14,10 @@ export class StartFormResponse extends BaseModelResponseDto {
   description: string | null;
 
   @ApiProperty({ required: false })
-  showConfiguration: boolean | null;
+  showConfiguration: boolean;
 
   @ApiProperty({ required: false })
-  showCondition: boolean | null;
+  showCondition: boolean;
 
   @ApiProperty({ required: false })
   image: string | null;

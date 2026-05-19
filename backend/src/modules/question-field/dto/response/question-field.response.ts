@@ -4,14 +4,14 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { QuestionFieldEntity } from '@/modules/question-field/entity/question-field.entity';
 
 export class QuestionFieldResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  questionId: number | null;
+  @ApiProperty()
+  questionId: number;
 
-  @ApiProperty({ required: false })
-  field: string | null;
+  @ApiProperty()
+  field: string;
 
-  @ApiProperty({ required: false })
-  isCorrect: boolean | null;
+  @ApiProperty()
+  isCorrect: boolean;
 
   constructor(data: QuestionFieldEntity) {
     super(data);

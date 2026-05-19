@@ -2,9 +2,9 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { SessionExamEventZodType } from '@/modules/session-exam-event/zod/session-exam-event.zod';
 
 export class SessionExamEventEntity extends BaseEntity {
-  sessionId: number | null;
+  sessionId: number;
 
-  examEventId: number | null;
+  examEventId: number;
 
   constructor(data: SessionExamEventZodType) {
     super();

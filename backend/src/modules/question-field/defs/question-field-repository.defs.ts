@@ -1,6 +1,6 @@
 export type CreateQuestionFieldRepoInput = {
-  questionId?: number;
-  field?: string;
+  questionId: number;
+  field: string;
   isCorrect?: boolean;
 };
 

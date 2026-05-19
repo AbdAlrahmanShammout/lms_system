@@ -4,29 +4,29 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { QuestionEntity } from '@/modules/question/entity/question.entity';
 
 export class QuestionResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  examInstanceId: number | null;
+  @ApiProperty()
+  examInstanceId: number;
 
-  @ApiProperty({ required: false })
-  questionTypeId: number | null;
+  @ApiProperty()
+  questionTypeId: number;
 
-  @ApiProperty({ required: false })
-  questionText: string | null;
+  @ApiProperty()
+  questionText: string;
 
-  @ApiProperty({ required: false })
-  questionNumber: number | null;
+  @ApiProperty()
+  questionNumber: number;
 
-  @ApiProperty({ required: false })
-  correctAnswerGrade: number | null;
+  @ApiProperty()
+  correctAnswerGrade: number;
 
-  @ApiProperty({ required: false })
-  wrongAnswerGrade: number | null;
+  @ApiProperty()
+  wrongAnswerGrade: number;
 
   @ApiProperty({ required: false })
   hint: string | null;
 
-  @ApiProperty({ required: false })
-  showGrade: boolean | null;
+  @ApiProperty()
+  showGrade: boolean;
 
   constructor(data: QuestionEntity) {
     super(data);

@@ -6,17 +6,17 @@ export class StudentOpenExamEventResponse {
   @ApiProperty()
   id: number;
 
-  @ApiProperty({ required: false })
-  examId: number | null;
+  @ApiProperty()
+  examId: number;
 
-  @ApiProperty({ required: false })
-  examInstanceId: number | null;
+  @ApiProperty()
+  examInstanceId: number;
 
-  @ApiProperty({ required: false })
-  startDate: Date | null;
+  @ApiProperty()
+  startDate: Date;
 
-  @ApiProperty({ required: false })
-  endDate: Date | null;
+  @ApiProperty()
+  endDate: Date;
 
   @ApiProperty({ required: false })
   examTitle: string | null;

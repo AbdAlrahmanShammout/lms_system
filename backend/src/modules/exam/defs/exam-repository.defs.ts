@@ -1,16 +1,18 @@
+import { ExamStatus } from '@prisma/client';
+
 export type CreateExamRepoInput = {
-  code?: string;
-  ownerId?: number;
-  title?: string;
+  code: string;
+  ownerId: number;
+  title: string;
   subTitle?: string;
   image?: string;
-  gradePercentage?: number;
-  languageId?: number;
-  status?: string;
-  numberOfQuestions?: number;
-  categoryId?: number;
-  examTypeId?: number;
-  examTime?: number;
+  gradePercentage: number;
+  languageId: number;
+  status: ExamStatus;
+  numberOfQuestions: number;
+  categoryId: number;
+  examTypeId: number;
+  examTime: number;
   showCorrection?: boolean;
 };
 
@@ -23,7 +25,7 @@ export type UpdateExamRepoInput = {
   image?: string;
   gradePercentage?: number;
   languageId?: number;
-  status?: string;
+  status?: ExamStatus;
   numberOfQuestions?: number;
   categoryId?: number;
   examTypeId?: number;

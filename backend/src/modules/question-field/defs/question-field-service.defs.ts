@@ -1,6 +1,6 @@
 export type CreateQuestionFieldServiceInput = {
-  questionId?: number;
-  field?: string;
+  questionId: number;
+  field: string;
   isCorrect?: boolean;
 };
 

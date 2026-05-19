@@ -1,8 +1,8 @@
 export type CreateExamInstanceRepoInput = {
-  examId?: number;
+  examId: number;
   startFormId?: number;
   endFormId?: number;
-  name?: string;
+  name: string;
   description?: string;
 };
 

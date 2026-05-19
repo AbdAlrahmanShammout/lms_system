@@ -1,330 +1,277 @@
--- CreateEnum
-CREATE TYPE "Role" AS ENUM ('super_admin', 'student');
+-- CreateTable
+CREATE TABLE `languages` (
+    `language_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `description` VARCHAR(191) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`language_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "languages" (
-    "language_id" SERIAL NOT NULL,
-    "name" VARCHAR(255),
-    "description" TEXT,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `categories` (
+    `category_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "languages_pkey" PRIMARY KEY ("language_id")
-);
-
--- CreateTable
-CREATE TABLE "categories" (
-    "category_id" SERIAL NOT NULL,
-    "title" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "categories_pkey" PRIMARY KEY ("category_id")
-);
+    PRIMARY KEY (`category_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "exam_types" (
-    "exam_type_id" SERIAL NOT NULL,
-    "name" VARCHAR(255),
-    "description" TEXT,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `exam_types` (
+    `exam_type_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `description` VARCHAR(191) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "exam_types_pkey" PRIMARY KEY ("exam_type_id")
-);
-
--- CreateTable
-CREATE TABLE "question_types" (
-    "question_type_id" SERIAL NOT NULL,
-    "type" VARCHAR(100),
-    "hint" TEXT,
-    "description" TEXT,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "question_types_pkey" PRIMARY KEY ("question_type_id")
-);
+    PRIMARY KEY (`exam_type_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "exams" (
-    "exam_id" SERIAL NOT NULL,
-    "code" VARCHAR(50),
-    "owner_id" INTEGER,
-    "title" VARCHAR(255),
-    "sub_title" VARCHAR(255),
-    "image" VARCHAR(255),
-    "grade_percentage" DECIMAL(5,2),
-    "language_id" INTEGER,
-    "status" VARCHAR(50),
-    "number_of_questions" INTEGER,
-    "category_id" INTEGER,
-    "exam_type_id" INTEGER,
-    "exam_time" INTEGER,
-    "show_correction" BOOLEAN,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `question_types` (
+    `question_type_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `type` VARCHAR(100) NOT NULL,
+    `description` VARCHAR(191) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "exams_pkey" PRIMARY KEY ("exam_id")
-);
+    PRIMARY KEY (`question_type_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "exam_files" (
-    "file_id" SERIAL NOT NULL,
-    "exam_id" INTEGER,
-    "path" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `exams` (
+    `exam_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `code` VARCHAR(50) NOT NULL,
+    `owner_id` INTEGER NOT NULL,
+    `title` VARCHAR(255) NOT NULL,
+    `sub_title` VARCHAR(255) NULL,
+    `image` VARCHAR(255) NULL,
+    `grade_percentage` DECIMAL(5, 2) NOT NULL,
+    `language_id` INTEGER NOT NULL,
+    `status` ENUM('Active', 'UnActive') NOT NULL,
+    `number_of_questions` INTEGER NOT NULL,
+    `category_id` INTEGER NOT NULL,
+    `exam_type_id` INTEGER NOT NULL,
+    `exam_time` INTEGER NOT NULL,
+    `show_correction` BOOLEAN NOT NULL DEFAULT true,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "exam_files_pkey" PRIMARY KEY ("file_id")
-);
-
--- CreateTable
-CREATE TABLE "exam_instances" (
-    "exam_instance_id" SERIAL NOT NULL,
-    "exam_id" INTEGER,
-    "name" VARCHAR(255),
-    "description" TEXT,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "exam_instances_pkey" PRIMARY KEY ("exam_instance_id")
-);
-
--- CreateTable
-CREATE TABLE "exam_events" (
-    "exam_event_id" SERIAL NOT NULL,
-    "exam_id" INTEGER,
-    "exam_instance_id" INTEGER,
-    "start_date" TIMESTAMP(3),
-    "end_date" TIMESTAMP(3),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "exam_events_pkey" PRIMARY KEY ("exam_event_id")
-);
+    INDEX `exams_owner_id_idx`(`owner_id`),
+    INDEX `exams_language_id_idx`(`language_id`),
+    INDEX `exams_category_id_idx`(`category_id`),
+    INDEX `exams_exam_type_id_idx`(`exam_type_id`),
+    PRIMARY KEY (`exam_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "start_forms" (
-    "start_form_id" SERIAL NOT NULL,
-    "exam_instance_id" INTEGER,
-    "title" VARCHAR(255),
-    "sub_title" VARCHAR(255),
-    "description" TEXT,
-    "show_configuration" BOOLEAN,
-    "show_condition" BOOLEAN,
-    "image" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `exam_files` (
+    `file_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `exam_id` INTEGER NOT NULL,
+    `path` VARCHAR(255) NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "start_forms_pkey" PRIMARY KEY ("start_form_id")
-);
+    INDEX `exam_files_exam_id_idx`(`exam_id`),
+    PRIMARY KEY (`file_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "end_forms" (
-    "end_form_id" SERIAL NOT NULL,
-    "exam_instance_id" INTEGER,
-    "title" VARCHAR(255),
-    "sub_title" VARCHAR(255),
-    "description" TEXT,
-    "show_configuration" BOOLEAN,
-    "show_condition" BOOLEAN,
-    "image" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `exam_instances` (
+    `exam_instance_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `exam_id` INTEGER NOT NULL,
+    `start_form_id` INTEGER NULL,
+    `end_form_id` INTEGER NULL,
+    `name` VARCHAR(255) NOT NULL,
+    `description` VARCHAR(191) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "end_forms_pkey" PRIMARY KEY ("end_form_id")
-);
-
--- CreateTable
-CREATE TABLE "questions" (
-    "question_id" SERIAL NOT NULL,
-    "exam_instance_id" INTEGER,
-    "question_type_id" INTEGER,
-    "question_text" TEXT,
-    "question_number" INTEGER,
-    "correct_answer_grade" DECIMAL(5,2),
-    "wrong_answer_grade" DECIMAL(5,2),
-    "hint" TEXT,
-    "show_grade" BOOLEAN,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "questions_pkey" PRIMARY KEY ("question_id")
-);
+    INDEX `exam_instances_exam_id_idx`(`exam_id`),
+    INDEX `exam_instances_start_form_id_idx`(`start_form_id`),
+    INDEX `exam_instances_end_form_id_idx`(`end_form_id`),
+    PRIMARY KEY (`exam_instance_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "question_files" (
-    "file_id" SERIAL NOT NULL,
-    "question_id" INTEGER,
-    "path" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `exam_events` (
+    `exam_event_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `exam_id` INTEGER NOT NULL,
+    `exam_instance_id` INTEGER NOT NULL,
+    `start_date` DATETIME(3) NOT NULL,
+    `end_date` DATETIME(3) NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "question_files_pkey" PRIMARY KEY ("file_id")
-);
-
--- CreateTable
-CREATE TABLE "question_fields" (
-    "question_field_id" SERIAL NOT NULL,
-    "question_id" INTEGER,
-    "field" TEXT,
-    "is_correct" BOOLEAN,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "question_fields_pkey" PRIMARY KEY ("question_field_id")
-);
+    INDEX `exam_events_exam_id_idx`(`exam_id`),
+    INDEX `exam_events_exam_instance_id_idx`(`exam_instance_id`),
+    PRIMARY KEY (`exam_event_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "sessions" (
-    "session_id" SERIAL NOT NULL,
-    "course_id" INTEGER,
-    "title" VARCHAR(255),
-    "date" DATE,
-    "start_time" TIME,
-    "end_time" TIME,
-    "actual_time" TIME,
-    "URL" VARCHAR(255),
-    "session_number" INTEGER,
+CREATE TABLE `start_forms` (
+    `start_form_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `sub_title` VARCHAR(255) NULL,
+    `description` VARCHAR(191) NULL,
+    `show_configuration` BOOLEAN NOT NULL DEFAULT true,
+    `show_condition` BOOLEAN NOT NULL DEFAULT true,
+    `image` VARCHAR(255) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "sessions_pkey" PRIMARY KEY ("session_id")
-);
-
--- CreateTable
-CREATE TABLE "session_exam_events" (
-    "session_exam_event_id" SERIAL NOT NULL,
-    "session_id" INTEGER,
-    "exam_event_id" INTEGER,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "session_exam_events_pkey" PRIMARY KEY ("session_exam_event_id")
-);
+    PRIMARY KEY (`start_form_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "users" (
-    "user_id" SERIAL NOT NULL,
-    "url" VARCHAR(255),
-    "name" VARCHAR(255) NOT NULL,
-    "email" VARCHAR(255) NOT NULL,
-    "password_hash" VARCHAR(255) NOT NULL,
-    "role" "Role" NOT NULL DEFAULT 'student',
-    "last_login_at" TIMESTAMP(3),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `end_forms` (
+    `end_form_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `sub_title` VARCHAR(255) NULL,
+    `description` VARCHAR(191) NULL,
+    `show_configuration` BOOLEAN NOT NULL DEFAULT true,
+    `show_condition` BOOLEAN NOT NULL DEFAULT true,
+    `image` VARCHAR(255) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "users_pkey" PRIMARY KEY ("user_id")
-);
-
--- CreateTable
-CREATE TABLE "assignment_users" (
-    "assignment_user_id" SERIAL NOT NULL,
-    "exam_event_id" INTEGER,
-    "trainee_id" INTEGER,
-    "start_time" TIMESTAMP(3),
-    "end_time" TIMESTAMP(3),
-    "correct_answers_count" INTEGER,
-    "wrong_answers_count" INTEGER,
-    "grade" DECIMAL(5,2),
-    "status" VARCHAR(50),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "assignment_users_pkey" PRIMARY KEY ("assignment_user_id")
-);
+    PRIMARY KEY (`end_form_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "answers" (
-    "answer_id" SERIAL NOT NULL,
-    "assignment_user_id" INTEGER,
-    "question_id" INTEGER,
-    "question_field_id" INTEGER,
-    "due_grade" DECIMAL(5,2),
-    "file_path" VARCHAR(255),
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `questions` (
+    `question_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `exam_instance_id` INTEGER NOT NULL,
+    `question_type_id` INTEGER NOT NULL,
+    `question_text` VARCHAR(191) NOT NULL,
+    `question_number` INTEGER NOT NULL,
+    `correct_answer_grade` DECIMAL(5, 2) NOT NULL,
+    `wrong_answer_grade` DECIMAL(5, 2) NOT NULL,
+    `hint` VARCHAR(191) NULL,
+    `show_grade` BOOLEAN NOT NULL DEFAULT true,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "answers_pkey" PRIMARY KEY ("answer_id")
-);
+    INDEX `questions_exam_instance_id_idx`(`exam_instance_id`),
+    INDEX `questions_question_type_id_idx`(`question_type_id`),
+    PRIMARY KEY (`question_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "admins" (
-    "admin_id" SERIAL NOT NULL,
-    "account_id" INTEGER NOT NULL,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `question_files` (
+    `file_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `question_id` INTEGER NOT NULL,
+    `path` VARCHAR(255) NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "admins_pkey" PRIMARY KEY ("admin_id")
-);
+    INDEX `question_files_question_id_idx`(`question_id`),
+    PRIMARY KEY (`file_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- CreateIndex
-CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+-- CreateTable
+CREATE TABLE `question_fields` (
+    `question_field_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `question_id` INTEGER NOT NULL,
+    `field` VARCHAR(191) NOT NULL,
+    `is_correct` BOOLEAN NOT NULL DEFAULT false,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- CreateIndex
-CREATE UNIQUE INDEX "admins_account_id_key" ON "admins"("account_id");
+    INDEX `question_fields_question_id_idx`(`question_id`),
+    PRIMARY KEY (`question_field_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "exams" ADD CONSTRAINT "exams_owner_id_fkey" FOREIGN KEY ("owner_id") REFERENCES "admins"("admin_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `sessions` (
+    `session_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `course_id` INTEGER NULL,
+    `title` VARCHAR(255) NULL,
+    `date` DATE NULL,
+    `start_time` TIME NULL,
+    `end_time` TIME NULL,
+    `actual_time` TIME NULL,
+    `URL` VARCHAR(255) NULL,
+    `session_number` INTEGER NULL,
 
--- AddForeignKey
-ALTER TABLE "exams" ADD CONSTRAINT "exams_language_id_fkey" FOREIGN KEY ("language_id") REFERENCES "languages"("language_id") ON DELETE SET NULL ON UPDATE CASCADE;
+    PRIMARY KEY (`session_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "exams" ADD CONSTRAINT "exams_category_id_fkey" FOREIGN KEY ("category_id") REFERENCES "categories"("category_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `session_exam_events` (
+    `session_exam_event_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `session_id` INTEGER NOT NULL,
+    `exam_event_id` INTEGER NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- AddForeignKey
-ALTER TABLE "exams" ADD CONSTRAINT "exams_exam_type_id_fkey" FOREIGN KEY ("exam_type_id") REFERENCES "exam_types"("exam_type_id") ON DELETE SET NULL ON UPDATE CASCADE;
+    INDEX `session_exam_events_session_id_idx`(`session_id`),
+    INDEX `session_exam_events_exam_event_id_idx`(`exam_event_id`),
+    PRIMARY KEY (`session_exam_event_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "exam_files" ADD CONSTRAINT "exam_files_exam_id_fkey" FOREIGN KEY ("exam_id") REFERENCES "exams"("exam_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `users` (
+    `user_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `url` VARCHAR(255) NULL,
+    `name` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
+    `role` ENUM('super_admin', 'student') NOT NULL DEFAULT 'student',
+    `last_login_at` DATETIME(3) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- AddForeignKey
-ALTER TABLE "exam_instances" ADD CONSTRAINT "exam_instances_exam_id_fkey" FOREIGN KEY ("exam_id") REFERENCES "exams"("exam_id") ON DELETE SET NULL ON UPDATE CASCADE;
+    UNIQUE INDEX `users_email_key`(`email`),
+    PRIMARY KEY (`user_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "exam_events" ADD CONSTRAINT "exam_events_exam_id_fkey" FOREIGN KEY ("exam_id") REFERENCES "exams"("exam_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `assignment_users` (
+    `assignment_user_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `exam_event_id` INTEGER NOT NULL,
+    `trainee_id` INTEGER NOT NULL,
+    `start_time` DATETIME(3) NOT NULL,
+    `end_time` DATETIME(3) NULL,
+    `correct_answers_count` INTEGER NOT NULL,
+    `wrong_answers_count` INTEGER NOT NULL,
+    `grade` DECIMAL(5, 2) NOT NULL,
+    `status` ENUM('in_progress', 'submitted', 'expired') NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- AddForeignKey
-ALTER TABLE "exam_events" ADD CONSTRAINT "exam_events_exam_instance_id_fkey" FOREIGN KEY ("exam_instance_id") REFERENCES "exam_instances"("exam_instance_id") ON DELETE SET NULL ON UPDATE CASCADE;
+    INDEX `assignment_users_exam_event_id_idx`(`exam_event_id`),
+    INDEX `assignment_users_trainee_id_idx`(`trainee_id`),
+    PRIMARY KEY (`assignment_user_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "start_forms" ADD CONSTRAINT "start_forms_exam_instance_id_fkey" FOREIGN KEY ("exam_instance_id") REFERENCES "exam_instances"("exam_instance_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `answers` (
+    `answer_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `assignment_user_id` INTEGER NOT NULL,
+    `question_id` INTEGER NOT NULL,
+    `question_field_id` INTEGER NULL,
+    `due_grade` DECIMAL(5, 2) NULL,
+    `file_path` VARCHAR(255) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- AddForeignKey
-ALTER TABLE "end_forms" ADD CONSTRAINT "end_forms_exam_instance_id_fkey" FOREIGN KEY ("exam_instance_id") REFERENCES "exam_instances"("exam_instance_id") ON DELETE SET NULL ON UPDATE CASCADE;
+    INDEX `answers_assignment_user_id_idx`(`assignment_user_id`),
+    INDEX `answers_question_id_idx`(`question_id`),
+    INDEX `answers_question_field_id_idx`(`question_field_id`),
+    PRIMARY KEY (`answer_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- AddForeignKey
-ALTER TABLE "questions" ADD CONSTRAINT "questions_exam_instance_id_fkey" FOREIGN KEY ("exam_instance_id") REFERENCES "exam_instances"("exam_instance_id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- CreateTable
+CREATE TABLE `admins` (
+    `admin_id` INTEGER NOT NULL AUTO_INCREMENT,
+    `account_id` INTEGER NOT NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
 
--- AddForeignKey
-ALTER TABLE "questions" ADD CONSTRAINT "questions_question_type_id_fkey" FOREIGN KEY ("question_type_id") REFERENCES "question_types"("question_type_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "question_files" ADD CONSTRAINT "question_files_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "questions"("question_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "question_fields" ADD CONSTRAINT "question_fields_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "questions"("question_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "session_exam_events" ADD CONSTRAINT "session_exam_events_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "sessions"("session_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "session_exam_events" ADD CONSTRAINT "session_exam_events_exam_event_id_fkey" FOREIGN KEY ("exam_event_id") REFERENCES "exam_events"("exam_event_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "assignment_users" ADD CONSTRAINT "assignment_users_exam_event_id_fkey" FOREIGN KEY ("exam_event_id") REFERENCES "exam_events"("exam_event_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "assignment_users" ADD CONSTRAINT "assignment_users_trainee_id_fkey" FOREIGN KEY ("trainee_id") REFERENCES "users"("user_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "answers" ADD CONSTRAINT "answers_assignment_user_id_fkey" FOREIGN KEY ("assignment_user_id") REFERENCES "assignment_users"("assignment_user_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "answers" ADD CONSTRAINT "answers_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "questions"("question_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "answers" ADD CONSTRAINT "answers_question_field_id_fkey" FOREIGN KEY ("question_field_id") REFERENCES "question_fields"("question_field_id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "admins" ADD CONSTRAINT "admins_account_id_fkey" FOREIGN KEY ("account_id") REFERENCES "users"("user_id") ON DELETE RESTRICT ON UPDATE CASCADE;
+    UNIQUE INDEX `admins_account_id_key`(`account_id`),
+    PRIMARY KEY (`admin_id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

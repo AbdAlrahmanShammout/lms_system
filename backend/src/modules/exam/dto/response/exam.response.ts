@@ -1,17 +1,18 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { ExamStatus } from '@prisma/client';
 
 import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { ExamEntity } from '@/modules/exam/entity/exam.entity';
 
 export class ExamResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  code: string | null;
+  @ApiProperty()
+  code: string;
 
-  @ApiProperty({ required: false })
-  ownerId: number | null;
+  @ApiProperty()
+  ownerId: number;
 
-  @ApiProperty({ required: false })
-  title: string | null;
+  @ApiProperty()
+  title: string;
 
   @ApiProperty({ required: false })
   subTitle: string | null;
@@ -19,29 +20,29 @@ export class ExamResponse extends BaseModelResponseDto {
   @ApiProperty({ required: false })
   image: string | null;
 
-  @ApiProperty({ required: false })
-  gradePercentage: number | null;
+  @ApiProperty()
+  gradePercentage: number;
 
-  @ApiProperty({ required: false })
-  languageId: number | null;
+  @ApiProperty()
+  languageId: number;
 
-  @ApiProperty({ required: false })
-  status: string | null;
+  @ApiProperty({ enum: ExamStatus })
+  status: ExamStatus;
 
-  @ApiProperty({ required: false })
-  numberOfQuestions: number | null;
+  @ApiProperty()
+  numberOfQuestions: number;
 
-  @ApiProperty({ required: false })
-  categoryId: number | null;
+  @ApiProperty()
+  categoryId: number;
 
-  @ApiProperty({ required: false })
-  examTypeId: number | null;
+  @ApiProperty()
+  examTypeId: number;
 
-  @ApiProperty({ required: false })
-  examTime: number | null;
+  @ApiProperty()
+  examTime: number;
 
-  @ApiProperty({ required: false })
-  showCorrection: boolean | null;
+  @ApiProperty()
+  showCorrection: boolean;
 
   constructor(data: ExamEntity) {
     super(data);

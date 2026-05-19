@@ -2,21 +2,21 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { QuestionZodType } from '@/modules/question/zod/question.zod';
 
 export class QuestionEntity extends BaseEntity {
-  examInstanceId: number | null;
+  examInstanceId: number;
 
-  questionTypeId: number | null;
+  questionTypeId: number;
 
-  questionText: string | null;
+  questionText: string;
 
-  questionNumber: number | null;
+  questionNumber: number;
 
-  correctAnswerGrade: number | null;
+  correctAnswerGrade: number;
 
-  wrongAnswerGrade: number | null;
+  wrongAnswerGrade: number;
 
   hint: string | null;
 
-  showGrade: boolean | null;
+  showGrade: boolean;
 
   constructor(data: QuestionZodType) {
     super();

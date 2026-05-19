@@ -7,7 +7,6 @@ export class QuestionTypeMapper {
     return new QuestionTypeEntity({
       id: schema.id,
       type: schema.type,
-      hint: schema.hint,
       description: schema.description,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,

@@ -2,13 +2,13 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { ExamInstanceZodType } from '@/modules/exam-instance/zod/exam-instance.zod';
 
 export class ExamInstanceEntity extends BaseEntity {
-  examId: number | null;
+  examId: number;
 
   startFormId: number | null;
 
   endFormId: number | null;
 
-  name: string | null;
+  name: string;
 
   description: string | null;
 

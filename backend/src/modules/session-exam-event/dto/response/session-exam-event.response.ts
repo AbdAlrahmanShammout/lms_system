@@ -4,11 +4,11 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { SessionExamEventEntity } from '@/modules/session-exam-event/entity/session-exam-event.entity';
 
 export class SessionExamEventResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  sessionId: number | null;
+  @ApiProperty()
+  sessionId: number;
 
-  @ApiProperty({ required: false })
-  examEventId: number | null;
+  @ApiProperty()
+  examEventId: number;
 
   constructor(data: SessionExamEventEntity) {
     super(data);

@@ -1,32 +1,34 @@
+import { ExamStatus } from '@prisma/client';
+
 import { BaseEntity } from '@/common/base/base.entity';
 import { ExamZodType } from '@/modules/exam/zod/exam.zod';
 
 export class ExamEntity extends BaseEntity {
-  code: string | null;
+  code: string;
 
-  ownerId: number | null;
+  ownerId: number;
 
-  title: string | null;
+  title: string;
 
   subTitle: string | null;
 
   image: string | null;
 
-  gradePercentage: number | null;
+  gradePercentage: number;
 
-  languageId: number | null;
+  languageId: number;
 
-  status: string | null;
+  status: ExamStatus;
 
-  numberOfQuestions: number | null;
+  numberOfQuestions: number;
 
-  categoryId: number | null;
+  categoryId: number;
 
-  examTypeId: number | null;
+  examTypeId: number;
 
-  examTime: number | null;
+  examTime: number;
 
-  showCorrection: boolean | null;
+  showCorrection: boolean;
 
   constructor(data: ExamZodType) {
     super();

@@ -4,8 +4,8 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { ExamInstanceEntity } from '@/modules/exam-instance/entity/exam-instance.entity';
 
 export class ExamInstanceResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  examId: number | null;
+  @ApiProperty()
+  examId: number;
 
   @ApiProperty({ required: false })
   startFormId: number | null;
@@ -14,7 +14,7 @@ export class ExamInstanceResponse extends BaseModelResponseDto {
   endFormId: number | null;
 
   @ApiProperty({ required: false })
-  name: string | null;
+  name: string;
 
   @ApiProperty({ required: false })
   description: string | null;

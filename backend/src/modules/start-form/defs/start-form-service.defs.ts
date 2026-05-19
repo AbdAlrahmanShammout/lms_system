@@ -1,5 +1,5 @@
 export type CreateStartFormServiceInput = {
-  title?: string;
+  title: string;
   subTitle?: string;
   description?: string;
   showConfiguration?: boolean;
