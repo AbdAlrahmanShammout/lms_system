@@ -1,9 +1,12 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { Question, QuestionField } from '@prisma/client';
 
 import { AssignmentUserService } from '@/modules/assignment-user/assignment-user.service';
 import { AnswerEntity } from '@/modules/answer/entity/answer.entity';
 import { AnswerMapper } from '@/modules/answer/mapper/answer.mapper';
 import { PrismaService } from '@/providers/database/prisma/prisma-provider.service';
+
+const FIELD_ANSWER_FILE_PATH = '';
 
 export type SubmitFieldAnswerInput = {
   assignmentUserId: number;
@@ -15,8 +18,14 @@ export type SubmitFieldAnswerInput = {
 export type SubmitFileAnswerInput = {
   assignmentUserId: number;
   questionId: number;
+  questionFieldId: number;
   filePath: string;
   traineeId: number;
+};
+
+type CalculateDueGradeInput = {
+  question: Question;
+  questionField: QuestionField;
 };
 
 @Injectable()
@@ -28,21 +37,12 @@ export class AnswerService {
 
   async submitFieldAnswer(input: SubmitFieldAnswerInput): Promise<AnswerEntity> {
     await this.assignmentUserService.assertCanSubmit(input.assignmentUserId, input.traineeId);
-    const question = await this.prismaService.question.findUnique({
-      where: { id: input.questionId },
-    });
-    if (!question) {
-      throw new NotFoundException('Question not found');
-    }
-    const questionField = await this.prismaService.questionField.findUnique({
-      where: { id: input.questionFieldId },
-    });
-    if (!questionField || questionField.questionId !== input.questionId) {
-      throw new BadRequestException('Question field does not belong to the selected question');
-    }
-    const dueGrade = questionField.isCorrect
-      ? question.correctAnswerGrade
-      : question.wrongAnswerGrade;
+    const question = await this.findQuestion(input.questionId);
+    const questionField = await this.findQuestionFieldForQuestion(
+      input.questionFieldId,
+      input.questionId,
+    );
+    const dueGrade = this.calculateDueGrade({ question, questionField });
     await this.deletePreviousAnswer(input.assignmentUserId, input.questionId);
     const result = await this.prismaService.answer.create({
       data: {
@@ -50,6 +50,7 @@ export class AnswerService {
         questionId: input.questionId,
         questionFieldId: input.questionFieldId,
         dueGrade,
+        filePath: FIELD_ANSWER_FILE_PATH,
       },
     });
     return AnswerMapper.toEntity(result);
@@ -57,17 +58,19 @@ export class AnswerService {
 
   async submitFileAnswer(input: SubmitFileAnswerInput): Promise<AnswerEntity> {
     await this.assignmentUserService.assertCanSubmit(input.assignmentUserId, input.traineeId);
-    const question = await this.prismaService.question.findUnique({
-      where: { id: input.questionId },
-    });
-    if (!question) {
-      throw new NotFoundException('Question not found');
-    }
+    const question = await this.findQuestion(input.questionId);
+    const questionField = await this.findQuestionFieldForQuestion(
+      input.questionFieldId,
+      input.questionId,
+    );
+    const dueGrade = this.calculateDueGrade({ question, questionField });
     await this.deletePreviousAnswer(input.assignmentUserId, input.questionId);
     const result = await this.prismaService.answer.create({
       data: {
         assignmentUserId: input.assignmentUserId,
         questionId: input.questionId,
+        questionFieldId: input.questionFieldId,
+        dueGrade,
         filePath: input.filePath,
       },
     });
@@ -90,5 +93,36 @@ export class AnswerService {
     await this.prismaService.answer.deleteMany({
       where: { assignmentUserId, questionId },
     });
+  }
+
+  private async findQuestion(questionId: number): Promise<Question> {
+    const question = await this.prismaService.question.findUnique({
+      where: { id: questionId },
+    });
+    if (!question) {
+      throw new NotFoundException('Question not found');
+    }
+    return question;
+  }
+
+  private async findQuestionFieldForQuestion(
+    questionFieldId: number,
+    questionId: number,
+  ): Promise<QuestionField> {
+    const questionField = await this.prismaService.questionField.findUnique({
+      where: { id: questionFieldId },
+    });
+    if (!questionField || questionField.questionId !== questionId) {
+      throw new BadRequestException('Question field does not belong to the selected question');
+    }
+    return questionField;
+  }
+
+  private calculateDueGrade(input: CalculateDueGradeInput): number {
+    return Number(
+      input.questionField.isCorrect
+        ? input.question.correctAnswerGrade
+        : input.question.wrongAnswerGrade,
+    );
   }
 }

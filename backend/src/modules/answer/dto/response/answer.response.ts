@@ -4,20 +4,20 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { AnswerEntity } from '@/modules/answer/entity/answer.entity';
 
 export class AnswerResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  assignmentUserId: number | null;
+  @ApiProperty()
+  assignmentUserId: number;
 
-  @ApiProperty({ required: false })
-  questionId: number | null;
+  @ApiProperty()
+  questionId: number;
 
-  @ApiProperty({ required: false })
-  questionFieldId: number | null;
+  @ApiProperty()
+  questionFieldId: number;
 
-  @ApiProperty({ required: false })
-  dueGrade: number | null;
+  @ApiProperty()
+  dueGrade: number;
 
-  @ApiProperty({ required: false })
-  filePath: string | null;
+  @ApiProperty()
+  filePath: string;
 
   constructor(data: AnswerEntity) {
     super(data);

@@ -7,11 +7,11 @@ export class ExamInstanceResponse extends BaseModelResponseDto {
   @ApiProperty()
   examId: number;
 
-  @ApiProperty({ required: false })
-  startFormId: number | null;
+  @ApiProperty()
+  startFormId: number;
 
-  @ApiProperty({ required: false })
-  endFormId: number | null;
+  @ApiProperty()
+  endFormId: number;
 
   @ApiProperty({ required: false })
   name: string;

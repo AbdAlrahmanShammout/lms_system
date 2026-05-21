@@ -28,11 +28,13 @@ export class AssignmentUserService {
     if (existingAssignment) {
       return AssignmentUserMapper.toEntity(existingAssignment);
     }
+    const startTime = new Date();
     const result = await this.prismaService.assignmentUser.create({
       data: {
         examEventId,
         traineeId,
-        startTime: new Date(),
+        startTime,
+        endTime: this.calculateAssignmentEndTime(startTime, examEvent.exam.examTime),
         correctAnswersCount: 0,
         wrongAnswersCount: 0,
         grade: 0,
@@ -162,5 +164,9 @@ export class AssignmentUserService {
     if (endDate && now > endDate) {
       throw new ForbiddenException('Exam event has ended');
     }
+  }
+
+  private calculateAssignmentEndTime(startTime: Date, examTimeMinutes: number): Date {
+    return new Date(startTime.getTime() + examTimeMinutes * MILLISECONDS_PER_MINUTE);
   }
 }

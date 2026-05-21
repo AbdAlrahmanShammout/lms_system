@@ -26,13 +26,13 @@ export class GradingService {
       throw new NotFoundException('Assignment not found');
     }
     const correctAnswersCount = assignment.answers.filter(
-      (answer) => answer.questionField?.isCorrect === true,
+      (answer) => answer.questionField.isCorrect === true,
     ).length;
     const wrongAnswersCount = assignment.answers.filter(
-      (answer) => answer.questionField?.isCorrect === false,
+      (answer) => answer.questionField.isCorrect === false,
     ).length;
     const grade = assignment.answers.reduce(
-      (totalGrade, answer) => totalGrade + Number(answer.dueGrade ?? 0),
+      (totalGrade, answer) => totalGrade + Number(answer.dueGrade),
       0,
     );
     const result = await this.prismaService.assignmentUser.update({
@@ -70,25 +70,23 @@ export class GradingService {
     });
     return Promise.all(
       answers.map(async (answer): Promise<CorrectionAnswer> => {
-        const correctFields = answer.questionId
-          ? await this.prismaService.questionField.findMany({
-              where: { questionId: answer.questionId, isCorrect: true },
-              orderBy: { id: 'asc' },
-            })
-          : [];
+        const correctFields = await this.prismaService.questionField.findMany({
+          where: { questionId: answer.questionId, isCorrect: true },
+          orderBy: { id: 'asc' },
+        });
         return {
           answerId: answer.id,
           questionId: answer.questionId,
-          questionText: answer.question?.questionText ?? null,
+          questionText: answer.question.questionText,
           selectedQuestionFieldId: answer.questionFieldId,
-          selectedField: answer.questionField?.field ?? null,
-          isSelectedFieldCorrect: answer.questionField?.isCorrect ?? null,
+          selectedField: answer.questionField.field,
+          isSelectedFieldCorrect: answer.questionField.isCorrect,
           correctFields: correctFields.map((field) => ({
             id: field.id,
             field: field.field,
             isCorrect: field.isCorrect,
           })),
-          dueGrade: answer.dueGrade ? Number(answer.dueGrade) : null,
+          dueGrade: Number(answer.dueGrade),
           filePath: answer.filePath,
         };
       }),

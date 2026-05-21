@@ -11,4 +11,9 @@ export class UploadAnswerFileDto {
   @IsInt()
   @IsNotEmpty()
   questionId: number;
+
+  @ApiProperty({ example: 1 })
+  @IsInt()
+  @IsNotEmpty()
+  questionFieldId: number;
 }

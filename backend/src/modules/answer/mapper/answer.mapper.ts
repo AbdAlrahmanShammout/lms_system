@@ -9,7 +9,7 @@ export class AnswerMapper {
       assignmentUserId: schema.assignmentUserId,
       questionId: schema.questionId,
       questionFieldId: schema.questionFieldId,
-      dueGrade: schema.dueGrade ? Number(schema.dueGrade) : null,
+      dueGrade: Number(schema.dueGrade),
       filePath: schema.filePath,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,

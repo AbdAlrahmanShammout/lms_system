@@ -1,21 +1,21 @@
 import { BaseEntity } from '@/common/base/base.entity';
 
 export class AssignmentUserEntity extends BaseEntity {
-  examEventId: number | null;
+  examEventId: number;
 
-  traineeId: number | null;
+  traineeId: number;
 
-  startTime: Date | null;
+  startTime: Date;
 
-  endTime: Date | null;
+  endTime: Date;
 
-  correctAnswersCount: number | null;
+  correctAnswersCount: number;
 
-  wrongAnswersCount: number | null;
+  wrongAnswersCount: number;
 
-  grade: number | null;
+  grade: number;
 
-  status: string | null;
+  status: string;
 
   constructor(data: AssignmentUserEntity) {
     super();

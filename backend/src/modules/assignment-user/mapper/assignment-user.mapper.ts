@@ -12,7 +12,7 @@ export class AssignmentUserMapper {
       endTime: schema.endTime,
       correctAnswersCount: schema.correctAnswersCount,
       wrongAnswersCount: schema.wrongAnswersCount,
-      grade: schema.grade ? Number(schema.grade) : null,
+      grade: Number(schema.grade),
       status: schema.status,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,

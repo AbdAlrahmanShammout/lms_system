@@ -1,15 +1,15 @@
 import { BaseEntity } from '@/common/base/base.entity';
 
 export class AnswerEntity extends BaseEntity {
-  assignmentUserId: number | null;
+  assignmentUserId: number;
 
-  questionId: number | null;
+  questionId: number;
 
-  questionFieldId: number | null;
+  questionFieldId: number;
 
-  dueGrade: number | null;
+  dueGrade: number;
 
-  filePath: string | null;
+  filePath: string;
 
   constructor(data: AnswerEntity) {
     super();

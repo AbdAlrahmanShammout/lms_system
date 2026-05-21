@@ -114,15 +114,15 @@ model ExamFile {
 model ExamInstance {
   id          Int         @id @default(autoincrement()) @map("exam_instance_id")
   examId      Int         @map("exam_id")
-  startFormId Int?        @map("start_form_id")
-  endFormId   Int?        @map("end_form_id")
+  startFormId Int         @map("start_form_id")
+  endFormId   Int         @map("end_form_id")
   name        String      @db.VarChar(255)
   description String?
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
   exam        Exam        @relation(fields: [examId], references: [id])
-  startForm   StartForm?  @relation(fields: [startFormId], references: [id])
-  endForm     EndForm?    @relation(fields: [endFormId], references: [id])
+  startForm   StartForm   @relation(fields: [startFormId], references: [id])
+  endForm     EndForm     @relation(fields: [endFormId], references: [id])
   events      ExamEvent[]
   questions   Question[]
 
@@ -279,7 +279,7 @@ model AssignmentUser {
   examEventId         Int              @map("exam_event_id")
   traineeId           Int              @map("trainee_id")
   startTime           DateTime         @map("start_time")
-  endTime             DateTime?        @map("end_time")
+  endTime             DateTime         @map("end_time")
   correctAnswersCount Int              @map("correct_answers_count")
   wrongAnswersCount   Int              @map("wrong_answers_count")
   grade               Decimal          @db.Decimal(5, 2)
@@ -299,14 +299,14 @@ model Answer {
   id               Int            @id @default(autoincrement()) @map("answer_id")
   assignmentUserId Int            @map("assignment_user_id")
   questionId       Int            @map("question_id")
-  questionFieldId  Int?           @map("question_field_id")
-  dueGrade         Decimal?       @map("due_grade") @db.Decimal(5, 2)
-  filePath         String?        @map("file_path") @db.VarChar(255)
+  questionFieldId  Int            @map("question_field_id")
+  dueGrade         Decimal        @map("due_grade") @db.Decimal(5, 2)
+  filePath         String         @map("file_path") @db.VarChar(255)
   createdAt        DateTime       @default(now()) @map("created_at")
   updatedAt        DateTime       @updatedAt @map("updated_at")
   assignmentUser   AssignmentUser @relation(fields: [assignmentUserId], references: [id])
   question         Question       @relation(fields: [questionId], references: [id])
-  questionField    QuestionField? @relation(fields: [questionFieldId], references: [id])
+  questionField    QuestionField  @relation(fields: [questionFieldId], references: [id])
 
   @@index([assignmentUserId])
   @@index([questionId])

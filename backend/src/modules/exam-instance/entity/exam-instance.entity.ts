@@ -4,9 +4,9 @@ import { ExamInstanceZodType } from '@/modules/exam-instance/zod/exam-instance.z
 export class ExamInstanceEntity extends BaseEntity {
   examId: number;
 
-  startFormId: number | null;
+  startFormId: number;
 
-  endFormId: number | null;
+  endFormId: number;
 
   name: string;
 

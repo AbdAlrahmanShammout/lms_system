@@ -4,29 +4,29 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { AssignmentUserEntity } from '@/modules/assignment-user/entity/assignment-user.entity';
 
 export class AssignmentUserResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  examEventId: number | null;
+  @ApiProperty()
+  examEventId: number;
 
-  @ApiProperty({ required: false })
-  traineeId: number | null;
+  @ApiProperty()
+  traineeId: number;
 
-  @ApiProperty({ required: false })
-  startTime: Date | null;
+  @ApiProperty()
+  startTime: Date;
 
-  @ApiProperty({ required: false })
-  endTime: Date | null;
+  @ApiProperty()
+  endTime: Date;
 
-  @ApiProperty({ required: false })
-  correctAnswersCount: number | null;
+  @ApiProperty()
+  correctAnswersCount: number;
 
-  @ApiProperty({ required: false })
-  wrongAnswersCount: number | null;
+  @ApiProperty()
+  wrongAnswersCount: number;
 
-  @ApiProperty({ required: false })
-  grade: number | null;
+  @ApiProperty()
+  grade: number;
 
-  @ApiProperty({ required: false })
-  status: string | null;
+  @ApiProperty()
+  status: string;
 
   constructor(data: AssignmentUserEntity) {
     super(data);

@@ -7,29 +7,29 @@ export class CorrectionAnswerResponse {
   @ApiProperty()
   answerId: number;
 
-  @ApiProperty({ required: false })
-  questionId: number | null;
+  @ApiProperty()
+  questionId: number;
 
-  @ApiProperty({ required: false })
-  questionText: string | null;
+  @ApiProperty()
+  questionText: string;
 
-  @ApiProperty({ required: false })
-  selectedQuestionFieldId: number | null;
+  @ApiProperty()
+  selectedQuestionFieldId: number;
 
-  @ApiProperty({ required: false })
-  selectedField: string | null;
+  @ApiProperty()
+  selectedField: string;
 
-  @ApiProperty({ required: false })
-  isSelectedFieldCorrect: boolean | null;
+  @ApiProperty()
+  isSelectedFieldCorrect: boolean;
 
   @ApiProperty({ type: [CorrectionQuestionFieldResponse] })
   correctFields: CorrectionQuestionFieldResponse[];
 
-  @ApiProperty({ required: false })
-  dueGrade: number | null;
+  @ApiProperty()
+  dueGrade: number;
 
-  @ApiProperty({ required: false })
-  filePath: string | null;
+  @ApiProperty()
+  filePath: string;
 
   constructor(data: CorrectionAnswer) {
     this.answerId = data.answerId;

@@ -58,6 +58,7 @@ export class AnswerController {
       properties: {
         assignmentUserId: { type: 'number' },
         questionId: { type: 'number' },
+        questionFieldId: { type: 'number' },
         file: { type: 'string', format: 'binary' },
       },
     },
@@ -72,6 +73,7 @@ export class AnswerController {
     const result = await this.answerService.submitFileAnswer({
       assignmentUserId: Number(input.assignmentUserId),
       questionId: Number(input.questionId),
+      questionFieldId: Number(input.questionFieldId),
       filePath: storedFile.path,
       traineeId: user.id,
     });

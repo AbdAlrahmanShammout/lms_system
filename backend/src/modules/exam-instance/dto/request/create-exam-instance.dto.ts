@@ -7,15 +7,15 @@ export class CreateExamInstanceDto {
   @IsNotEmpty()
   examId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  startFormId?: number;
+  startFormId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  endFormId?: number;
+  endFormId: number;
 
   @ApiProperty({ example: 'Version A' })
   @IsNotEmpty()
