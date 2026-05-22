@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Transform, TransformFnParams } from 'class-transformer';
-import { IsEmail, IsEnum, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
 import { trimAndRemoveExtraWhiteSpaces } from '@/common/helpers/string.helper';
 import { UserRole } from '@/modules/user/enum/general.enum';
@@ -12,29 +12,29 @@ export class UpdateUserDto {
   @MaxLength(255)
   url?: string;
 
-  @ApiProperty({ required: false, example: 'John Doe' })
-  @IsOptional()
+  @ApiProperty({ example: 'John Doe' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
   @Transform(({ value }: TransformFnParams) => trimAndRemoveExtraWhiteSpaces(value))
-  name?: string;
+  name: string;
 
-  @ApiProperty({ required: false, example: 'john.doe@email.com' })
-  @IsOptional()
+  @ApiProperty({ example: 'john.doe@email.com' })
+  @IsNotEmpty()
   @IsString()
   @IsEmail()
   @Transform(({ value }: TransformFnParams) => trimAndRemoveExtraWhiteSpaces(value).toLowerCase())
-  email?: string;
+  email: string;
 
-  @ApiProperty({ required: false, enum: UserRole, example: UserRole.STUDENT })
-  @IsOptional()
+  @ApiProperty({ enum: UserRole, example: UserRole.STUDENT })
+  @IsNotEmpty()
   @IsEnum(UserRole)
-  role?: UserRole;
+  role: UserRole;
 
-  @ApiProperty({ required: false, example: 'Strong password?' })
-  @IsOptional()
+  @ApiProperty({ example: 'Strong password?' })
+  @IsNotEmpty()
   @IsString()
   @MinLength(8)
   @MaxLength(255)
-  password?: string;
+  password: string;
 }

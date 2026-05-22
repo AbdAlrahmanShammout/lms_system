@@ -19,15 +19,15 @@ export class CreateEndFormDto {
   @IsString()
   description?: string;
 
-  @ApiProperty({ required: false, example: false })
-  @IsOptional()
+  @ApiProperty({ example: false })
+  @IsNotEmpty()
   @IsBoolean()
-  showConfiguration?: boolean;
+  showConfiguration: boolean;
 
-  @ApiProperty({ required: false, example: false })
-  @IsOptional()
+  @ApiProperty({ example: false })
+  @IsNotEmpty()
   @IsBoolean()
-  showCondition?: boolean;
+  showCondition: boolean;
 
   @ApiProperty({ required: false, example: 'https://example.com/end.png' })
   @IsOptional()

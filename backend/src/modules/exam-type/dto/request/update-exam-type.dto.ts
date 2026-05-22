@@ -1,12 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdateExamTypeDto {
-  @ApiProperty({ required: false, example: 'Final Exam' })
-  @IsOptional()
+  @ApiProperty({ example: 'Final Exam' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  name?: string;
+  name: string;
 
   @ApiProperty({ required: false, example: 'Final course assessment' })
   @IsOptional()

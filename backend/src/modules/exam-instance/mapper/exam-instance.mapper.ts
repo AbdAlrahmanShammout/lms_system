@@ -7,12 +7,19 @@ export class ExamInstanceMapper {
     return new ExamInstanceEntity({
       id: schema.id,
       examId: schema.examId,
-      startFormId: schema.startFormId,
-      endFormId: schema.endFormId,
+      startFormId: ExamInstanceMapper.getRequiredValue(schema.startFormId, 'startFormId'),
+      endFormId: ExamInstanceMapper.getRequiredValue(schema.endFormId, 'endFormId'),
       name: schema.name,
       description: schema.description,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     });
+  }
+
+  private static getRequiredValue<T>(value: T | null, fieldName: string): T {
+    if (value === null) {
+      throw new Error(`ExamInstance.${fieldName} is required by the Prisma schema`);
+    }
+    return value;
   }
 }

@@ -37,10 +37,10 @@ export class CreateQuestionDto {
   @IsString()
   hint?: string;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  showGrade?: boolean;
+  showGrade: boolean;
 
   @ApiProperty({
     required: false,

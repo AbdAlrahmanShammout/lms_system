@@ -11,10 +11,10 @@ export type CreateUserServiceInput = {
 export type UpdateUserServiceInput = {
   id: number;
   url?: string;
-  name?: string;
-  email?: string;
-  role?: UserRole;
-  password?: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  password: string;
 };
 
 export type UpdatePasswordServiceInput = {

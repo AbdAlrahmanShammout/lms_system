@@ -9,7 +9,7 @@ export class AssignmentUserMapper {
       examEventId: schema.examEventId,
       traineeId: schema.traineeId,
       startTime: schema.startTime,
-      endTime: schema.endTime,
+      endTime: AssignmentUserMapper.getRequiredValue(schema.endTime, 'endTime'),
       correctAnswersCount: schema.correctAnswersCount,
       wrongAnswersCount: schema.wrongAnswersCount,
       grade: Number(schema.grade),
@@ -17,5 +17,12 @@ export class AssignmentUserMapper {
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     });
+  }
+
+  private static getRequiredValue<T>(value: T | null, fieldName: string): T {
+    if (value === null) {
+      throw new Error(`AssignmentUser.${fieldName} is required by the Prisma schema`);
+    }
+    return value;
   }
 }

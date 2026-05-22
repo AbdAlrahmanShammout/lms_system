@@ -4,5 +4,5 @@ export type CreateCategoryServiceInput = {
 
 export type UpdateCategoryServiceInput = {
   id: number;
-  title?: string;
+  title: string;
 };

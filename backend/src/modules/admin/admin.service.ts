@@ -44,9 +44,7 @@ export class AdminService {
 
   async updateAdmin(input: UpdateAdminServiceInput): Promise<AdminEntity> {
     await this.findAdminById(input.id);
-    if (input.accountId !== undefined) {
-      await this.assertValidAdminAccount(input.accountId);
-    }
+    await this.assertValidAdminAccount(input.accountId);
     return this.adminRepository.update(input);
   }
 

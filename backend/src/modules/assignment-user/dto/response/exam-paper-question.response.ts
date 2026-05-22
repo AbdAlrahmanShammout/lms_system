@@ -7,14 +7,14 @@ export class ExamPaperQuestionResponse {
   @ApiProperty()
   id: number;
 
-  @ApiProperty({ required: false })
-  questionText: string | null;
+  @ApiProperty()
+  questionText: string;
 
-  @ApiProperty({ required: false })
-  questionNumber: number | null;
+  @ApiProperty()
+  questionNumber: number;
 
-  @ApiProperty({ required: false })
-  questionTypeId: number | null;
+  @ApiProperty()
+  questionTypeId: number;
 
   @ApiProperty({ type: [ExamPaperChoiceResponse] })
   choices: ExamPaperChoiceResponse[];

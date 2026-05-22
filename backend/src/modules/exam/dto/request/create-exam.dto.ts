@@ -75,8 +75,8 @@ export class CreateExamDto {
   @IsInt()
   examTime: number;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  showCorrection?: boolean;
+  showCorrection: boolean;
 }

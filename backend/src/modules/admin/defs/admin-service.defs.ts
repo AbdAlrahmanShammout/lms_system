@@ -4,5 +4,5 @@ export type CreateAdminServiceInput = {
 
 export type UpdateAdminServiceInput = {
   id: number;
-  accountId?: number;
+  accountId: number;
 };

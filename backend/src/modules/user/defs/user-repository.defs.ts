@@ -11,10 +11,10 @@ export type CreateUserRepoInput = {
 export type UpdateUserRepoInput = {
   id: number;
   url?: string;
-  name?: string;
-  email?: string;
-  role?: UserRole;
-  passwordHash?: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  passwordHash: string;
 };
 
 export type UpdatePasswordRepoInput = {

@@ -4,5 +4,5 @@ export type CreateCategoryRepoInput = {
 
 export type UpdateCategoryRepoInput = {
   id: number;
-  title?: string;
+  title: string;
 };

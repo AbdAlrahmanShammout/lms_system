@@ -1,24 +1,24 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDateString, IsInt, IsOptional } from 'class-validator';
+import { IsDateString, IsInt, IsNotEmpty } from 'class-validator';
 
 export class UpdateExamEventDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  examId?: number;
+  examId: number;
 
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  examInstanceId?: number;
+  examInstanceId: number;
 
-  @ApiProperty({ required: false, example: '2026-06-01T09:00:00.000Z' })
-  @IsOptional()
+  @ApiProperty({ example: '2026-06-01T09:00:00.000Z' })
+  @IsNotEmpty()
   @IsDateString()
-  startDate?: Date | string;
+  startDate: Date | string;
 
-  @ApiProperty({ required: false, example: '2026-06-01T11:00:00.000Z' })
-  @IsOptional()
+  @ApiProperty({ example: '2026-06-01T11:00:00.000Z' })
+  @IsNotEmpty()
   @IsDateString()
-  endDate?: Date | string;
+  endDate: Date | string;
 }

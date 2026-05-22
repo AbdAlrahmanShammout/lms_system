@@ -4,9 +4,9 @@ import { AdminZodType } from '@/modules/admin/zod/admin.zod';
 
 export class AdminEntity extends BaseEntity {
   accountId: number;
-  account?: AdminAccountSummary;
+  account: AdminAccountSummary;
 
-  constructor(data: AdminZodType & { account?: AdminAccountSummary }) {
+  constructor(data: AdminZodType & { account: AdminAccountSummary }) {
     super();
     Object.assign(this, data);
   }

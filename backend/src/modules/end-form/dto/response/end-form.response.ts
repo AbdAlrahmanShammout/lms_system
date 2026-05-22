@@ -4,7 +4,7 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { EndFormEntity } from '@/modules/end-form/entity/end-form.entity';
 
 export class EndFormResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
+  @ApiProperty()
   title: string;
 
   @ApiProperty({ required: false })
@@ -13,10 +13,10 @@ export class EndFormResponse extends BaseModelResponseDto {
   @ApiProperty({ required: false })
   description: string | null;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   showConfiguration: boolean;
 
-  @ApiProperty({ required: false })
+  @ApiProperty()
   showCondition: boolean;
 
   @ApiProperty({ required: false })

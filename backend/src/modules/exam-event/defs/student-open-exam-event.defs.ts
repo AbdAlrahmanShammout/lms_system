@@ -11,7 +11,7 @@ export type StudentOpenExamEventRow = {
 
   endDate: Date;
 
-  examTitle: string | null;
+  examTitle: string;
 
-  examCode: string | null;
+  examCode: string;
 };

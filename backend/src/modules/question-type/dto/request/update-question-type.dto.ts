@@ -1,12 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdateQuestionTypeDto {
-  @ApiProperty({ required: false, example: 'MCQ' })
-  @IsOptional()
+  @ApiProperty({ example: 'MCQ' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  type?: string;
+  type: string;
 
   @ApiProperty({ required: false, example: 'Multiple choice question' })
   @IsOptional()

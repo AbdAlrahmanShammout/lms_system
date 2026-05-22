@@ -6,8 +6,8 @@ export class ExamPaperChoiceResponse {
   @ApiProperty()
   id: number;
 
-  @ApiProperty({ required: false })
-  choiceText: string | null;
+  @ApiProperty()
+  choiceText: string;
 
   constructor(data: ExamPaperChoice) {
     this.id = data.id;

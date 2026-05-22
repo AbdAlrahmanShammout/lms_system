@@ -4,8 +4,8 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { ExamTypeEntity } from '@/modules/exam-type/entity/exam-type.entity';
 
 export class ExamTypeResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  name: string | null;
+  @ApiProperty()
+  name: string;
 
   @ApiProperty({ required: false })
   description: string | null;

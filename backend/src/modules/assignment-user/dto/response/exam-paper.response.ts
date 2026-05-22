@@ -7,23 +7,23 @@ export class ExamPaperResponse {
   @ApiProperty()
   assignmentUserId: number;
 
-  @ApiProperty({ required: false })
-  assignmentStatus: string | null;
+  @ApiProperty()
+  assignmentStatus: string;
 
-  @ApiProperty({ required: false })
-  assignmentStartTime: Date | null;
+  @ApiProperty()
+  assignmentStartTime: Date;
 
-  @ApiProperty({ required: false })
-  examTitle: string | null;
+  @ApiProperty()
+  examTitle: string;
 
-  @ApiProperty({ required: false })
-  examTimeMinutes: number | null;
+  @ApiProperty()
+  examTimeMinutes: number;
 
-  @ApiProperty({ required: false })
-  examEventStartDate: Date | null;
+  @ApiProperty()
+  examEventStartDate: Date;
 
-  @ApiProperty({ required: false })
-  examEventEndDate: Date | null;
+  @ApiProperty()
+  examEventEndDate: Date;
 
   @ApiProperty({ type: [ExamPaperQuestionResponse] })
   questions: ExamPaperQuestionResponse[];

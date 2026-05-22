@@ -8,11 +8,18 @@ export class AnswerMapper {
       id: schema.id,
       assignmentUserId: schema.assignmentUserId,
       questionId: schema.questionId,
-      questionFieldId: schema.questionFieldId,
+      questionFieldId: AnswerMapper.getRequiredValue(schema.questionFieldId, 'questionFieldId'),
       dueGrade: Number(schema.dueGrade),
-      filePath: schema.filePath,
+      filePath: AnswerMapper.getRequiredValue(schema.filePath, 'filePath'),
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     });
+  }
+
+  private static getRequiredValue<T>(value: T | null, fieldName: string): T {
+    if (value === null) {
+      throw new Error(`Answer.${fieldName} is required by the Prisma schema`);
+    }
+    return value;
   }
 }

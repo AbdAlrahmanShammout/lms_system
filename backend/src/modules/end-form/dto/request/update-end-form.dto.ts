@@ -1,12 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdateEndFormDto {
-  @ApiProperty({ required: false, example: 'Completed' })
-  @IsOptional()
+  @ApiProperty({ example: 'Completed' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(255)
-  title?: string;
+  title: string;
 
   @ApiProperty({ required: false, example: 'Thank you' })
   @IsOptional()
@@ -19,15 +19,15 @@ export class UpdateEndFormDto {
   @IsString()
   description?: string;
 
-  @ApiProperty({ required: false, example: false })
-  @IsOptional()
+  @ApiProperty({ example: false })
+  @IsNotEmpty()
   @IsBoolean()
-  showConfiguration?: boolean;
+  showConfiguration: boolean;
 
-  @ApiProperty({ required: false, example: false })
-  @IsOptional()
+  @ApiProperty({ example: false })
+  @IsNotEmpty()
   @IsBoolean()
-  showCondition?: boolean;
+  showCondition: boolean;
 
   @ApiProperty({ required: false, example: 'https://example.com/end.png' })
   @IsOptional()

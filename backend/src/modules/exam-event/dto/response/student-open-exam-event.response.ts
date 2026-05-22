@@ -18,11 +18,11 @@ export class StudentOpenExamEventResponse {
   @ApiProperty()
   endDate: Date;
 
-  @ApiProperty({ required: false })
-  examTitle: string | null;
+  @ApiProperty()
+  examTitle: string;
 
-  @ApiProperty({ required: false })
-  examCode: string | null;
+  @ApiProperty()
+  examCode: string;
 
   constructor(data: StudentOpenExamEventRow) {
     this.id = data.id;

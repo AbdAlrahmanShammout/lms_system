@@ -5,6 +5,6 @@ export type CreateLanguageServiceInput = {
 
 export type UpdateLanguageServiceInput = {
   id: number;
-  name?: string;
+  name: string;
   description?: string;
 };

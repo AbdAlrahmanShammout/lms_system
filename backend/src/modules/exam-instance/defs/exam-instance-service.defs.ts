@@ -8,9 +8,9 @@ export type CreateExamInstanceServiceInput = {
 
 export type UpdateExamInstanceServiceInput = {
   id: number;
-  examId?: number;
-  startFormId?: number;
-  endFormId?: number;
-  name?: string;
+  examId: number;
+  startFormId: number;
+  endFormId: number;
+  name: string;
   description?: string;
 };

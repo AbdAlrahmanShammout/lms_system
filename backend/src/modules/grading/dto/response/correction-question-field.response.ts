@@ -6,11 +6,11 @@ export class CorrectionQuestionFieldResponse {
   @ApiProperty()
   id: number;
 
-  @ApiProperty({ required: false })
-  field: string | null;
+  @ApiProperty()
+  field: string;
 
-  @ApiProperty({ required: false })
-  isCorrect: boolean | null;
+  @ApiProperty()
+  isCorrect: boolean;
 
   constructor(data: CorrectionQuestionField) {
     this.id = data.id;

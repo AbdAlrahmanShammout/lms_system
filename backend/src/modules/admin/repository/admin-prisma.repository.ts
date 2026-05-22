@@ -9,12 +9,23 @@ import { AdminMapper } from '@/modules/admin/mapper/admin.mapper';
 import { AdminRepository } from '@/modules/admin/repository/admin.repository';
 import { PrismaService } from '@/providers/database/prisma/prisma-provider.service';
 
+const adminAccountSelect = {
+  id: true,
+  name: true,
+  email: true,
+  url: true,
+  role: true,
+} as const;
+
 @Injectable()
 export class AdminPrismaRepository implements AdminRepository {
   constructor(private readonly prismaService: PrismaService) {}
 
   async create(input: CreateAdminRepoInput): Promise<AdminEntity> {
-    const result = await this.prismaService.admin.create({ data: input });
+    const result = await this.prismaService.admin.create({
+      data: input,
+      include: { account: { select: adminAccountSelect } },
+    });
     return AdminMapper.toEntity(result);
   }
 
@@ -22,15 +33,7 @@ export class AdminPrismaRepository implements AdminRepository {
     const results = await this.prismaService.admin.findMany({
       orderBy: { id: 'asc' },
       include: {
-        account: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            url: true,
-            role: true,
-          },
-        },
+        account: { select: adminAccountSelect },
       },
     });
     return results.map((result) => AdminMapper.toEntity(result));
@@ -40,22 +43,17 @@ export class AdminPrismaRepository implements AdminRepository {
     const result = await this.prismaService.admin.findUnique({
       where: { id },
       include: {
-        account: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            url: true,
-            role: true,
-          },
-        },
+        account: { select: adminAccountSelect },
       },
     });
     return result ? AdminMapper.toEntity(result) : null;
   }
 
   async findByAccountId(accountId: number): Promise<AdminEntity | null> {
-    const result = await this.prismaService.admin.findUnique({ where: { accountId } });
+    const result = await this.prismaService.admin.findUnique({
+      where: { accountId },
+      include: { account: { select: adminAccountSelect } },
+    });
     return result ? AdminMapper.toEntity(result) : null;
   }
 
@@ -63,6 +61,7 @@ export class AdminPrismaRepository implements AdminRepository {
     const result = await this.prismaService.admin.update({
       where: { id: input.id },
       data: { accountId: input.accountId },
+      include: { account: { select: adminAccountSelect } },
     });
     return AdminMapper.toEntity(result);
   }

@@ -26,10 +26,10 @@ export class GradingService {
       throw new NotFoundException('Assignment not found');
     }
     const correctAnswersCount = assignment.answers.filter(
-      (answer) => answer.questionField.isCorrect === true,
+      (answer) => this.getRequiredValue(answer.questionField, 'Answer.questionField').isCorrect,
     ).length;
     const wrongAnswersCount = assignment.answers.filter(
-      (answer) => answer.questionField.isCorrect === false,
+      (answer) => !this.getRequiredValue(answer.questionField, 'Answer.questionField').isCorrect,
     ).length;
     const grade = assignment.answers.reduce(
       (totalGrade, answer) => totalGrade + Number(answer.dueGrade),
@@ -70,6 +70,7 @@ export class GradingService {
     });
     return Promise.all(
       answers.map(async (answer): Promise<CorrectionAnswer> => {
+        const questionField = this.getRequiredValue(answer.questionField, 'Answer.questionField');
         const correctFields = await this.prismaService.questionField.findMany({
           where: { questionId: answer.questionId, isCorrect: true },
           orderBy: { id: 'asc' },
@@ -78,16 +79,19 @@ export class GradingService {
           answerId: answer.id,
           questionId: answer.questionId,
           questionText: answer.question.questionText,
-          selectedQuestionFieldId: answer.questionFieldId,
-          selectedField: answer.questionField.field,
-          isSelectedFieldCorrect: answer.questionField.isCorrect,
+          selectedQuestionFieldId: this.getRequiredValue(
+            answer.questionFieldId,
+            'Answer.questionFieldId',
+          ),
+          selectedField: questionField.field,
+          isSelectedFieldCorrect: questionField.isCorrect,
           correctFields: correctFields.map((field) => ({
             id: field.id,
             field: field.field,
             isCorrect: field.isCorrect,
           })),
           dueGrade: Number(answer.dueGrade),
-          filePath: answer.filePath,
+          filePath: this.getRequiredValue(answer.filePath, 'Answer.filePath'),
         };
       }),
     );
@@ -112,5 +116,12 @@ export class GradingService {
       throw new ForbiddenException('You cannot access this assignment');
     }
     return assignment;
+  }
+
+  private getRequiredValue<T>(value: T | null, fieldName: string): T {
+    if (value === null) {
+      throw new Error(`${fieldName} is required by the Prisma schema`);
+    }
+    return value;
   }
 }

@@ -1,19 +1,19 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsInt, IsNotEmpty, IsString } from 'class-validator';
 
 export class UpdateQuestionFieldDto {
-  @ApiProperty({ required: false, example: 1 })
-  @IsOptional()
+  @ApiProperty({ example: 1 })
+  @IsNotEmpty()
   @IsInt()
-  questionId?: number;
+  questionId: number;
 
-  @ApiProperty({ required: false, example: 'A typed superset of JavaScript' })
-  @IsOptional()
+  @ApiProperty({ example: 'A typed superset of JavaScript' })
+  @IsNotEmpty()
   @IsString()
-  field?: string;
+  field: string;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  isCorrect?: boolean;
+  isCorrect: boolean;
 }

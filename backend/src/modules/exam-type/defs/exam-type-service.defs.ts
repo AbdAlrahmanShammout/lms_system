@@ -5,6 +5,6 @@ export type CreateExamTypeServiceInput = {
 
 export type UpdateExamTypeServiceInput = {
   id: number;
-  name?: string;
+  name: string;
   description?: string;
 };

@@ -19,15 +19,15 @@ export class CreateStartFormDto {
   @IsString()
   description?: string;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  showConfiguration?: boolean;
+  showConfiguration: boolean;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  showCondition?: boolean;
+  showCondition: boolean;
 
   @ApiProperty({ required: false, example: 'https://example.com/start.png' })
   @IsOptional()
