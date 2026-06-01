@@ -33,12 +33,12 @@ export class AdminResponse extends BaseModelResponseDto {
   @ApiProperty()
   accountId: number;
 
-  @ApiProperty({ type: AdminAccountResponse, required: false })
-  account?: AdminAccountResponse;
+  @ApiProperty({ type: AdminAccountResponse })
+  account: AdminAccountResponse;
 
   constructor(data: AdminEntity) {
     super(data);
     this.accountId = data.accountId;
-    this.account = data.account ? new AdminAccountResponse(data.account) : undefined;
+    this.account = new AdminAccountResponse(data.account);
   }
 }

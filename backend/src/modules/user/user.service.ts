@@ -52,7 +52,7 @@ export class UserService {
 
   async updateUser(input: UpdateUserServiceInput): Promise<UserEntity> {
     await this.findRequiredUserById(input.id);
-    const passwordHash = input.password ? await hashString(input.password) : undefined;
+    const passwordHash = await hashString(input.password);
     return this.userRepository.update({
       id: input.id,
       url: input.url,

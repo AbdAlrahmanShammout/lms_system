@@ -6,18 +6,18 @@ export type CreateQuestionServiceInput = {
   correctAnswerGrade: number;
   wrongAnswerGrade: number;
   hint?: string;
-  showGrade?: boolean;
+  showGrade: boolean;
   trueFalseCorrectAnswer?: boolean;
 };
 
 export type UpdateQuestionServiceInput = {
   id: number;
-  examInstanceId?: number;
-  questionTypeId?: number;
-  questionText?: string;
-  questionNumber?: number;
-  correctAnswerGrade?: number;
-  wrongAnswerGrade?: number;
+  examInstanceId: number;
+  questionTypeId: number;
+  questionText: string;
+  questionNumber: number;
+  correctAnswerGrade: number;
+  wrongAnswerGrade: number;
   hint?: string;
-  showGrade?: boolean;
+  showGrade: boolean;
 };

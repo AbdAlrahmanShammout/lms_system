@@ -12,8 +12,8 @@ export class CreateQuestionFieldDto {
   @IsString()
   field: string;
 
-  @ApiProperty({ required: false, example: true })
-  @IsOptional()
+  @ApiProperty({ example: true })
+  @IsNotEmpty()
   @IsBoolean()
-  isCorrect?: boolean;
+  isCorrect: boolean;
 }

@@ -1,12 +1,12 @@
 export type CreateQuestionFieldRepoInput = {
   questionId: number;
   field: string;
-  isCorrect?: boolean;
+  isCorrect: boolean;
 };
 
 export type UpdateQuestionFieldRepoInput = {
   id: number;
-  questionId?: number;
-  field?: string;
-  isCorrect?: boolean;
+  questionId: number;
+  field: string;
+  isCorrect: boolean;
 };

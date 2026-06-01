@@ -6,7 +6,7 @@ import { AdminEntity } from '@/modules/admin/entity/admin.entity';
 type AdminAccountSelect = Pick<User, 'id' | 'name' | 'email' | 'url' | 'role'>;
 
 type AdminPrismaRow = Admin & {
-  account?: AdminAccountSelect | null;
+  account: AdminAccountSelect;
 };
 
 export class AdminMapper {
@@ -17,9 +17,6 @@ export class AdminMapper {
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     };
-    if (!schema.account) {
-      return new AdminEntity(base);
-    }
     const account: AdminAccountSummary = {
       id: schema.account.id,
       name: schema.account.name,

@@ -13,22 +13,22 @@ export type CreateExamServiceInput = {
   categoryId: number;
   examTypeId: number;
   examTime: number;
-  showCorrection?: boolean;
+  showCorrection: boolean;
 };
 
 export type UpdateExamServiceInput = {
   id: number;
-  code?: string;
-  ownerId?: number;
-  title?: string;
+  code: string;
+  ownerId: number;
+  title: string;
   subTitle?: string;
   image?: string;
-  gradePercentage?: number;
-  languageId?: number;
-  status?: ExamStatus;
-  numberOfQuestions?: number;
-  categoryId?: number;
-  examTypeId?: number;
-  examTime?: number;
-  showCorrection?: boolean;
+  gradePercentage: number;
+  languageId: number;
+  status: ExamStatus;
+  numberOfQuestions: number;
+  categoryId: number;
+  examTypeId: number;
+  examTime: number;
+  showCorrection: boolean;
 };

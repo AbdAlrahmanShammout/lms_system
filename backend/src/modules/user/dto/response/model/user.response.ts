@@ -37,7 +37,7 @@ export class UserResponse extends BaseModelResponseDto {
     format: 'date-time',
     required: false,
   })
-  lastLoginAt?: Date;
+  lastLoginAt: Date | null;
 
   constructor(data: UserEntity) {
     super(data);

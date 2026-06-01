@@ -1,23 +1,23 @@
 export type ExamPaperChoice = {
   id: number;
-  choiceText: string | null;
+  choiceText: string;
 };
 
 export type ExamPaperQuestion = {
   id: number;
-  questionText: string | null;
-  questionNumber: number | null;
-  questionTypeId: number | null;
+  questionText: string;
+  questionNumber: number;
+  questionTypeId: number;
   choices: ExamPaperChoice[];
 };
 
 export type ExamPaperData = {
   assignmentUserId: number;
-  assignmentStatus: string | null;
-  assignmentStartTime: Date | null;
-  examTitle: string | null;
-  examTimeMinutes: number | null;
-  examEventStartDate: Date | null;
-  examEventEndDate: Date | null;
+  assignmentStatus: string;
+  assignmentStartTime: Date;
+  examTitle: string;
+  examTimeMinutes: number;
+  examEventStartDate: Date;
+  examEventEndDate: Date;
   questions: ExamPaperQuestion[];
 };

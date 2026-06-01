@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 
 import { AssignmentStatus } from '@/modules/assignment-user/constants/assignment-status.constant';
 import { ExamPaperData } from '@/modules/assignment-user/defs/exam-paper.defs';
@@ -72,10 +72,7 @@ export class AssignmentUserService {
     if (!assignment) {
       throw new NotFoundException('Assignment not found');
     }
-    const examInstanceId = assignment.examEvent?.examInstanceId;
-    if (!examInstanceId) {
-      throw new BadRequestException('Exam event is not linked to an exam instance');
-    }
+    const examInstanceId = assignment.examEvent.examInstanceId;
     const questions = await this.prismaService.question.findMany({
       where: { examInstanceId },
       orderBy: [{ questionNumber: 'asc' }, { id: 'asc' }],
@@ -89,10 +86,10 @@ export class AssignmentUserService {
       assignmentUserId: assignment.id,
       assignmentStatus: assignment.status,
       assignmentStartTime: assignment.startTime,
-      examTitle: assignment.examEvent?.exam?.title ?? null,
-      examTimeMinutes: assignment.examEvent?.exam?.examTime ?? null,
-      examEventStartDate: assignment.examEvent?.startDate ?? null,
-      examEventEndDate: assignment.examEvent?.endDate ?? null,
+      examTitle: assignment.examEvent.exam.title,
+      examTimeMinutes: assignment.examEvent.exam.examTime,
+      examEventStartDate: assignment.examEvent.startDate,
+      examEventEndDate: assignment.examEvent.endDate,
       questions: questions.map((question) => ({
         id: question.id,
         questionText: question.questionText,
@@ -130,10 +127,10 @@ export class AssignmentUserService {
       throw new ForbiddenException('Assignment already submitted');
     }
     this.assertEventIsOpen(
-      assignment.examEvent?.startDate ?? null,
-      assignment.examEvent?.endDate ?? null,
+      assignment.examEvent.startDate,
+      assignment.examEvent.endDate,
     );
-    if (!assignment.startTime || !assignment.examEvent?.exam?.examTime) {
+    if (!assignment.startTime || !assignment.examEvent.exam.examTime) {
       return;
     }
     const expiresAt = new Date(
@@ -156,12 +153,12 @@ export class AssignmentUserService {
     return result;
   }
 
-  private assertEventIsOpen(startDate: Date | null, endDate: Date | null): void {
+  private assertEventIsOpen(startDate: Date, endDate: Date): void {
     const now = new Date();
-    if (startDate && now < startDate) {
+    if (now < startDate) {
       throw new ForbiddenException('Exam event has not started');
     }
-    if (endDate && now > endDate) {
+    if (now > endDate) {
       throw new ForbiddenException('Exam event has ended');
     }
   }

@@ -7,8 +7,8 @@ export type CreateExamEventServiceInput = {
 
 export type UpdateExamEventServiceInput = {
   id: number;
-  examId?: number;
-  examInstanceId?: number;
-  startDate?: Date | string;
-  endDate?: Date | string;
+  examId: number;
+  examInstanceId: number;
+  startDate: Date | string;
+  endDate: Date | string;
 };

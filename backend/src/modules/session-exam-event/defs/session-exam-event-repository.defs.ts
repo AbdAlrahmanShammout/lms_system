@@ -5,6 +5,6 @@ export type CreateSessionExamEventRepoInput = {
 
 export type UpdateSessionExamEventRepoInput = {
   id: number;
-  sessionId?: number;
-  examEventId?: number;
+  sessionId: number;
+  examEventId: number;
 };

@@ -5,6 +5,6 @@ export type CreateQuestionTypeServiceInput = {
 
 export type UpdateQuestionTypeServiceInput = {
   id: number;
-  type?: string;
+  type: string;
   description?: string;
 };

@@ -2,9 +2,9 @@ import { BaseEntity } from '@/common/base/base.entity';
 import { QuestionFileZodType } from '@/modules/question-file/zod/question-file.zod';
 
 export class QuestionFileEntity extends BaseEntity {
-  questionId: number | null;
+  questionId: number;
 
-  path: string | null;
+  path: string;
 
   constructor(data: QuestionFileZodType) {
     super();

@@ -1,10 +1,10 @@
 import { z } from 'zod';
 
-import { BaseZodSchema, ZodNumberNullable, ZodStringNullable } from '@/common/base/base.zod';
+import { BaseZodSchema, ZodNumber, ZodString } from '@/common/base/base.zod';
 
 export type QuestionFileZodType = z.infer<typeof QuestionFileZodSchema>;
 
 export const QuestionFileZodSchema = BaseZodSchema.extend({
-  questionId: ZodNumberNullable,
-  path: ZodStringNullable,
+  questionId: ZodNumber,
+  path: ZodString,
 });

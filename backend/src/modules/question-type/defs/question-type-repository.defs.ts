@@ -5,6 +5,6 @@ export type CreateQuestionTypeRepoInput = {
 
 export type UpdateQuestionTypeRepoInput = {
   id: number;
-  type?: string;
+  type: string;
   description?: string;
 };

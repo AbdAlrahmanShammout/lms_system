@@ -11,7 +11,7 @@ export class UserEntity extends BaseEntity {
 
   role: UserRole;
 
-  lastLoginAt?: Date;
+  lastLoginAt: Date | null;
 
   passwordHash: string;
 

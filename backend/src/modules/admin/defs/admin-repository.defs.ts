@@ -4,5 +4,5 @@ export type CreateAdminRepoInput = {
 
 export type UpdateAdminRepoInput = {
   id: number;
-  accountId?: number;
+  accountId: number;
 };

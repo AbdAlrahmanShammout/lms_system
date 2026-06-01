@@ -4,11 +4,11 @@ import { BaseModelResponseDto } from '@/common/base/base-model.response';
 import { ExamFileEntity } from '@/modules/exam-file/entity/exam-file.entity';
 
 export class ExamFileResponse extends BaseModelResponseDto {
-  @ApiProperty({ required: false })
-  examId: number | null;
+  @ApiProperty()
+  examId: number;
 
-  @ApiProperty({ required: false })
-  path: string | null;
+  @ApiProperty()
+  path: string;
 
   constructor(data: ExamFileEntity) {
     super(data);
